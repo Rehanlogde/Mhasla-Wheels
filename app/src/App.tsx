@@ -53,6 +53,8 @@ import Superuser_payment from "./pages/Superuser_payments";
 import Mailform from "./pages/Mailform";
 import LoyaltyProgram from "./pages/Loyalty_program";
 import UserrInformation from "./pages/UsersInfoFetching";
+import VehicleLogin from "./pages/vehiclelogin";
+import VehicleDashboard from "./pages/vehicle-dashboard";
 
 const queryClient = new QueryClient();
 
@@ -93,6 +95,8 @@ const App = () => {
               <Route path="/booking" element={<BookingPage />} />
               <Route path="/thank-you" element={<ThankYou />} />
               <Route path="/feedback" element={<Feedback />} />
+              <Route path="/vehiclelogin" element = {<VehicleLogin />} />
+              <Route path="/vehicle-dashboard" element={<VehicleDashboard />} />
 
             <Route path="/signinwwithgoogle" element = {<Googlesignin/>} />
               {/* 👤 Customer Auth routes */}

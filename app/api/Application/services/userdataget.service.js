@@ -10,10 +10,8 @@ export default async function getuserdetails(userid) {
     const userdashboarddata = new UserDashboardData() 
     console.log(creditqueryresult.rowCount)
     if (creditqueryresult.rowCount> 0) {
-
         console.log("Got the results")
         userdashboarddata.mwcredits =  creditqueryresult.rows[0]['mw_credits'];   
-        
         
     }
     

@@ -5,7 +5,7 @@ export default async function dashboardDataGet(req,res) {
     try{
         var  userid  = req.headers.authorization
         console.log("Got userid : ", userid)
-        const userdata = await getuserdetails(userid) 
+        const userdata = await getuserdetails(userid)   
         
         return res.json({
             "useremail" : userdata.useremail,
@@ -18,6 +18,7 @@ export default async function dashboardDataGet(req,res) {
     catch(e)
     {
         return res.json({
+            
             "error" : 'something bad happened'
         })
     }

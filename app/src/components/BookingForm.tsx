@@ -873,6 +873,8 @@ setiscreditused(true)
           variant="outline"
           onClick={() => (window.location.href = "/")}
           className="w-full sm:w-auto rounded-full"
+             disabled={loading || authLoading || !customer}
+       
         >
           Cancel
         </Button>

@@ -58,12 +58,12 @@ import * as Mailtosomeone from "./functions/mailtosomeonebyadmin.js";
 import * as CouponCodeverification from "./functions/Coupon_code_verification.js";
 import * as InfogettingforloyaltyProgram from "./functions/get-info-for-loyalty-program.js";
 import * as Getsuperuserdata from "./functions/get-super-user-data.js";
-
 import * as editfleet from "./functions/editFleetVehicle.js"
 import * as getUserData from "./functions/getUsers.js";
 import  * as Deletesuperuser from "./functions/deletesuperuser.js";
 import * as Superuserdata from "./functions/get-super-user-data-admin.js";
 import * as allowAdminAcess from "./functions/adminaccesstosuperuser.js";
+import vehiclelogin from  "./functions/vehicle-login.js"
 import * as getCredits from "./functions/get-credits.js";
 import * as appLogin from "./Application/login.js";
 import * as getVehiclesforapp from "./Application/fleet-data-get.js";
@@ -76,6 +76,7 @@ import  addmetadata from "./functions/add_metadata.js";
 import Getmetadata from "./functions/get_metadata.js";
 import  Useremailtocheck  from "./functions/checkuseremail.js";
 import dashboardDataGet from "./Application/dashboard-data.js"
+import getvehicleBookingData from "./functions/get-vehicle-booking.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -192,6 +193,8 @@ app.all("/api/functions/deleteFleetVehicle", wrap(deleteVehicle) )
 app.all("/api/functions/getusers", wrap(getUserData) )
 app.all("/api/functions/makesuperuseradminaccess", wrap(allowAdminAcess))
 app.all('/api/functions/checkuseremail', Useremailtocheck)
+app.all("/api/functions/vehiclelogin", vehiclelogin)
+app.get("/api/functions/get-vehicle-booking-data", getvehicleBookingData)
 
 app.all("/api/functions/getusercredits", wrap(getCredits))
 app.get("/api/functions/get-fares-admin", GetFares)

@@ -1,0 +1,1 @@
+var VEHICLE_PASSWORD = "MHASLA_WHEELS_vehicle"
