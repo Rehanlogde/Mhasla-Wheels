@@ -106,10 +106,10 @@ export async function handler(event) {
         id, booking_code, customer_id, name, phone, email, pickup_location,
         drop_location, journey_type, custom_journey_details, custom_rate,
         custom_unit, depart_date, depart_time, return_date, return_time,
-        vehicle_id, coupon_code, status, ride_date, created_at, vehiclename, members, driverid, fare, address, drivername, isCreditsUsed
+        vehicle_id, coupon_code, status, ride_date, created_at, vehiclename, members, driverid, fare, address, drivername, isCreditsUsed, is_net_profit_calculated
       )
       VALUES (
-        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,'pending',$19,NOW(),$20, $21, $22, $23, $24, $25,$26
+        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,'pending',$19,NOW(),$20, $21, $22, $23, $24, $25,$26, $27
       )
       RETURNING *;
     `;
@@ -136,7 +136,7 @@ export async function handler(event) {
       ride_date,
       vehiclename,
       members, driver_id, fare, address, drivername,
-      iscreditused
+      iscreditused, false
     ];
 
     const { rows } = await pool.query(query, values);

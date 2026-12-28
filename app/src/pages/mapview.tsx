@@ -7,7 +7,8 @@ import { useRef, useState } from "react";
 
 const containerStyle = {
   width: "100%",
-  height: "400px",
+  height: "clamp(280px, 60svh, 640px)",
+  borderRadius: "1rem",
 };
 
 type LatLng = {
@@ -60,9 +61,9 @@ const Map = () => {
   };
 
   return (
-    <div className="p-4 bg-[#121212] text-white">
+    <div className="glass-page p-4 sm:p-6 text-white">
 
-      <div className="flex gap-4 mb-4">.
+      <div className="glass-panel flex flex-col sm:flex-row gap-4 mb-4 p-4">
         <button
           onClick={handleMyLocation}
           className="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-md"

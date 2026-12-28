@@ -22,9 +22,9 @@ getuserinformation()
     }
     }
    return (
-        <div className="p-6 bg-[#0A0A0A] min-h-screen">
-            <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-bold text-white border-l-4 border-red-600 pl-4">
+        <div className="glass-page p-0 sm:p-4 min-h-screen">
+            <div className="glass-responsive-row flex justify-between items-center mb-6">
+                <h2 className="break-words text-2xl font-bold text-white border-l-4 border-red-600 pl-4">
                     User Management
                 </h2>
                 <span className="text-gray-500 text-sm bg-gray-900 px-3 py-1 rounded-full border border-gray-800">
@@ -32,8 +32,8 @@ getuserinformation()
                 </span>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-gray-800 shadow-2xl">
-                <table className="w-full text-left border-collapse bg-[#111]">
+            <div className="glass-panel glass-table-scroll overflow-x-auto rounded-xl border border-gray-800 shadow-2xl">
+                <table className="w-full text-left border-collapse">
                     <thead>
                         <tr className="bg-[#1a1a1a] border-b border-gray-800 text-red-500 uppercase text-xs tracking-wider">
                             <th className="px-6 py-4 font-bold">User ID</th>

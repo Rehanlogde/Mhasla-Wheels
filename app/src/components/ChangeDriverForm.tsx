@@ -4,27 +4,28 @@ import { toast } from "sonner";
 
 interface ChangeDriverFormProps {
   booking: any;
+  driverOptions?: { id: string; name: string }[];
   onClose: () => void;
   onDriverChanged: () => void;
 }
 
-export default function ChangeDriverForm({ booking, onClose, onDriverChanged }: ChangeDriverFormProps) {
-  const [drivers, setDrivers] = useState([]);
+export default function ChangeDriverForm({ booking, driverOptions, onClose, onDriverChanged }: ChangeDriverFormProps) {
+  const [drivers, setDrivers] = useState<{ id: string; name: string }[]>([]);
   const [selectedDriver, setSelectedDriver] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (driverOptions !== undefined) return;
     fetch("/api/functions/getdriversdetailforbookingmodule")
       .then((res) => res.json())
       .then((data) => {
         if (data.ok){
           
           setDrivers(data.driversnameandid || []);
-          console.log("Assignned the drivers datta", drivers)
         }else toast.error(data.message || "Failed to fetch drivers");
       })
       .catch(() => toast.error("Failed to fetch drivers"));
-  }, []);
+  }, [driverOptions]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,7 +69,7 @@ export default function ChangeDriverForm({ booking, onClose, onDriverChanged }: 
               required
             >
               <option value="">Select a driver</option>
-              {drivers.map((d: any) => (
+              {(driverOptions ?? drivers).map((d) => (
                 <option key={d.id} value={d.id}>{d.name}</option>
               ))}
             </select>

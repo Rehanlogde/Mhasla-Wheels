@@ -77,6 +77,10 @@ import Getmetadata from "./functions/get_metadata.js";
 import  Useremailtocheck  from "./functions/checkuseremail.js";
 import dashboardDataGet from "./Application/dashboard-data.js"
 import getvehicleBookingData from "./functions/get-vehicle-booking.js";
+import getvehicleBookingDataWithoutNetProfit from "./functions/get-vehicle-booking.js";
+import getVehicleBookingDataWithoutNetProfit from "./functions/get-pending-netcalc-booking-data.js";
+import profitCalculation from "./functions/net-profit-calc.js";
+import getMatchingCustomers from "./functions/get-matching-customers.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -195,13 +199,14 @@ app.all("/api/functions/makesuperuseradminaccess", wrap(allowAdminAcess))
 app.all('/api/functions/checkuseremail', Useremailtocheck)
 app.all("/api/functions/vehiclelogin", vehiclelogin)
 app.get("/api/functions/get-vehicle-booking-data", getvehicleBookingData)
-
+app.get("/api/functions/get-bookings-without-net-profit-calc", getVehicleBookingDataWithoutNetProfit)
 app.all("/api/functions/getusercredits", wrap(getCredits))
 app.get("/api/functions/get-fares-admin", GetFares)
 app.post("/api/functions/insert-new-fare", CreateFare)
 app.put("/api/functions/update-fare", UpdateFare)
 app.delete("/api/functions/delete-fare", DeleteFares)
-
+app.post("/api/functions/netprofitcalculation", profitCalculation)
+app.get("/api/functions/getmathcingcustomers", getMatchingCustomers)
 app.put("/api/functions/updatemetadata", addmetadata)
 app.get("/api/functions/getmetadata/:name", Getmetadata)
 app.get("/api/functions/getsuperuserdataforadmin", wrap(Superuserdata))

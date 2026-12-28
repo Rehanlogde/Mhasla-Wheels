@@ -103,11 +103,11 @@ interface BookingModalProps {
 const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
   if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-card rounded-2xl shadow-floating max-w-4xl w-full mx-4 animate-fade-in-up relative max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden">
+    <div className="glass-overlay fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="glass-panel glass-dialog bg-card rounded-2xl shadow-floating max-w-4xl w-full mx-4 animate-fade-in-up relative max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between p-6 border-b border-border">
-          <h2 className="text-2xl font-semibold text-card-foreground">
+        <div className="flex gap-3 shrink-0 items-center justify-between p-4 sm:p-6 border-b border-border">
+          <h2 className="break-words text-2xl font-semibold text-card-foreground">
             Book Your Ride
           </h2>
           <button
@@ -119,7 +119,7 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
         </div>
 
         {/* Content: Booking Form */}
-        <div className="min-h-0 overflow-y-auto p-6">
+        <div className="min-h-0 overflow-y-auto p-4 sm:p-6">
           <BookingForm />
         </div>
       </div>

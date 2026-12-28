@@ -6,16 +6,6 @@ export async function handler(event) {
     return { statusCode: 405, body: JSON.stringify({ error: "Method Not Allowed" }) };
   }
 
-  // 🔒 Admin token check
-  const auth = event.headers.authorization || "";
-  const token = auth.replace("Bearer ", "").trim();
-  if (token !== process.env.ADMIN_TOKEN) {
-    return {
-      statusCode: 403,
-      body: JSON.stringify({ error: "Unauthorized" }),
-    };
-  }
-
   try {
     const { booking_code, status, reason } = JSON.parse(event.body || "{}");
 

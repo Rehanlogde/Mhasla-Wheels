@@ -617,20 +617,20 @@ setiscreditused(true)
     <>
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 p-6 bg-[#0A0A0A] text-white shadow-xl rounded-2xl max-w-3xl mx-auto border border-gray-800"
+      className="glass-panel space-y-6 p-6 bg-[#0A0A0A] text-white shadow-xl rounded-2xl max-w-3xl mx-auto border border-gray-800"
     >
       {/* Pickup & Drop */}
       <div>
         <label htmlFor="text">Car selected : {vehiclename || 'not confirmed'}</label>
        <br /> <label htmlFor="text">Capacity : {capacityofvehicle || 'null'}</label>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 gap-4">
         <select
           name="from"
           value={formData.from}
           onChange={handleChange}
           required
-          className="w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
+          className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
         >
 
           <option value="">Select Pickup Location</option>
@@ -648,7 +648,7 @@ setiscreditused(true)
           onChange={ 
             handleChangeforDestination }
           required
-          className="w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
+          className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
         >
           <option value="">Select Drop Location</option>
           {placenames.sort().map((loc) => (
@@ -688,7 +688,7 @@ setiscreditused(true)
         <p>Fare : {fare} /-</p>
       )}
       {/* Date & Time */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 gap-4">
           
         <div>
 
@@ -764,25 +764,25 @@ setiscreditused(true)
             value={formData.custom_journey_details}
             onChange={handleChange}
             placeholder="Describe your custom journey..."
-            className="w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
+            className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
             rows={3}
             required
           />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 gap-3">
             <input
               type="number"
               name="custom_rate"
               value={formData.custom_rate}
               onChange={handleChange}
               placeholder="Custom Rate (₹)"
-              className="w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
+              className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
               required
             />
             <select
               name="custom_unit"
               value={formData.custom_unit}
               onChange={handleChange}
-              className="w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
+              className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
               required
             >
               <option value="">Select Unit</option>
@@ -796,7 +796,7 @@ setiscreditused(true)
       )}
 
       {/* Members, Address & Driver */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 gap-4">
         <input
           type="number"
           name="members"
@@ -812,7 +812,7 @@ setiscreditused(true)
           }}
           placeholder="Number of Members"
           min="1"
-          className="w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
+          className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
         />
         <input
           type="text"
@@ -820,13 +820,13 @@ setiscreditused(true)
           value={formData.address}
           onChange={handleChange}
           placeholder="Address"
-          className="w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
+          className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
         />
         <select
           name="driver_id"
           value={formData.driver_id}
           onChange={handleChange}
-          className="w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
+          className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
         >
           <option value="">Select Driver</option>
           {driverdetails.map((driver) => (
@@ -856,7 +856,7 @@ setiscreditused(true)
 </button> </div>
       <div>
         {errormsg && (
-          <p className="text-center text-sm mt-2 text-red-500">{errormsg}</p>
+          <p className="break-words text-center text-sm mt-2 text-red-500">{errormsg}</p>
         )}
       </div>
       <div className="flex flex-col sm:flex-row gap-3 sm:justify-between">
@@ -881,7 +881,7 @@ setiscreditused(true)
       </div>
 
       {status && (
-        <p className="text-center text-sm mt-2 text-gray-300">{status}</p>
+        <p className="break-words text-center text-sm mt-2 text-gray-300">{status}</p>
       )}
     </form>
     <PhoneNumberEntry

@@ -16,21 +16,21 @@ const BookingPage = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#121212] text-white overflow-hidden">
+    <div className="glass-page min-h-screen flex flex-col bg-[#121212] text-white overflow-hidden">
       <Header onBookRide={() => setIsBookingModalOpen(true)} />
 
       {/* Hero Section */}
-      <section className="pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
+      <section className="glass-section pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
         <motion.div
           className="max-w-4xl mx-auto px-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: mounted ? 1 : 0, y: mounted ? 0 : 20 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
+          <h1 className="break-words text-4xl md:text-5xl font-extrabold mb-4">
             Book Your <span className="text-red-500">Ride</span>
           </h1>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+          <p className="break-words text-gray-300 text-lg max-w-2xl mx-auto">
             Plan your perfect journey with Mhasla Wheels — from city rides to
             custom tours.
           </p>
@@ -38,21 +38,21 @@ const BookingPage = () => {
       </section>
 
       {/* Booking Form Section */}
-      <section className="flex-grow py-20 bg-[#141414] border-b border-red-800/10">
+      <section className="glass-section flex-grow py-20 bg-[#141414] border-b border-red-800/10">
         <motion.div
           className="max-w-4xl mx-auto px-6"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: mounted ? 1 : 0, scale: mounted ? 1 : 0.95 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
         >
-          <div className="bg-[#1a1a1a] border border-red-800/30 rounded-2xl p-6 md:p-10 shadow-[0_0_25px_rgba(255,0,0,0.15)] hover:shadow-[0_0_30px_rgba(255,0,0,0.25)] transition-all">
+          <div className="glass-panel bg-[#1a1a1a] border border-red-800/30 rounded-2xl p-6 md:p-8 lg:p-10 shadow-[0_0_25px_rgba(255,0,0,0.15)] hover:shadow-[0_0_30px_rgba(255,0,0,0.25)] transition-all">
             <BookingForm />
           </div>
         </motion.div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#181818] text-center border-t border-red-800/20">
+      <section className="glass-section py-20 bg-[#181818] text-center border-t border-red-800/20">
         <motion.div
           className="max-w-3xl mx-auto px-6"
           initial={{ opacity: 0 }}
@@ -60,10 +60,10 @@ const BookingPage = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-3xl font-bold mb-4">
+          <h2 className="break-words text-3xl font-bold mb-4">
             Need a <span className="text-red-500">Custom Trip</span>?
           </h2>
-          <p className="text-gray-400 mb-8">
+          <p className="break-words text-gray-400 mb-8">
             We can tailor your journey to match your exact travel needs and
             schedule. Just let us know!
           </p>

@@ -27,12 +27,12 @@ export default function Driverlayout() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0A0A0A] text-white">
+        <div className="glass-page min-h-screen bg-[#0A0A0A] text-white">
             {/* Admin Navbar */}
-            <div className="sticky top-0 bg-[#111] border-b border-gray-700 shadow-lg p-4 flex flex-col md:flex-row items-center justify-between gap-3 z-50">
-                <div className="flex items-center gap-6">
-                    <h1 className="text-2xl font-bold text-red-500">Captain Panel</h1>
-                    <nav className="flex gap-2">
+            <div className="glass-panel glass-header sticky top-0 bg-[#111] border-b border-gray-700 shadow-lg p-4 flex flex-col md:flex-row items-center justify-between gap-3 z-50">
+                <div className="flex min-w-0 flex-col lg:flex-row items-center gap-4">
+                    <h1 className="break-words text-2xl font-bold text-red-500">Captain Panel</h1>
+                    <nav className="flex flex-wrap justify-center gap-2">
                         {navItems.map((item) => {
                             const isActive = location.pathname === item.path;
                             return (
@@ -56,7 +56,7 @@ export default function Driverlayout() {
             </div>
 
             {/* Page Content */}
-            <div className="p-6">
+            <div className="glass-dashboard-content">
                 <Outlet />
             </div>
         </div>

@@ -447,25 +447,25 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white flex flex-col">
+    <div className="glass-page min-h-screen bg-[#121212] text-white flex flex-col">
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
+      <section className="glass-section pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
         <div className="max-w-4xl mx-auto px-6">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
+          <h1 className="break-words text-4xl md:text-5xl font-extrabold mb-4">
             Create an <span className="text-red-500">Account</span>
           </h1>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+          <p className="break-words text-gray-300 text-lg max-w-2xl mx-auto">
             Join Mhasla Wheels and start your journey today.
           </p>
         </div>
       </section>
 
       {/* Register Form */}
-      <section className="flex-grow py-16 bg-[#141414] border-b border-red-800/10">
+      <section className="glass-section flex-grow py-16 bg-[#141414] border-b border-red-800/10">
         <div className="max-w-md mx-auto px-6">
-          <div className="bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-8 shadow-[0_0_25px_rgba(255,0,0,0.15)]">
+          <div className="glass-panel bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-5 sm:p-8 shadow-[0_0_25px_rgba(255,0,0,0.15)]">
             <form onSubmit={handleRegister} className="space-y-5">
               <div>
                 <label className="block text-sm font-medium mb-1 text-gray-400">
@@ -478,7 +478,7 @@ const Register = () => {
                   required
                   placeholder="Enter your full name"
                   autoComplete="off"
-                  className="w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
+                  className="glass-input w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
                 />
               </div>
 
@@ -493,7 +493,7 @@ const Register = () => {
                   required
                   placeholder="Enter your phone number"
                   autoComplete="off"
-                  className="w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
+                  className="glass-input w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
                 />
               </div>
 
@@ -508,7 +508,7 @@ const Register = () => {
                   required
                   placeholder="Enter your email address"
                   autoComplete="off"
-                  className="w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
+                  className="glass-input w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
                 />
               </div>
 
@@ -523,7 +523,7 @@ const Register = () => {
                   required
                   placeholder="Create a password"
                   autoComplete="new-password"
-                  className="w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
+                  className="glass-input w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
                 />
               </div>
 
@@ -538,7 +538,7 @@ const Register = () => {
                   required
                   placeholder="Re-enter your password"
                   autoComplete="new-password"
-                  className="w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
+                  className="glass-input w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
                 />
               </div>
 
@@ -572,7 +572,7 @@ const Register = () => {
             </div>
 
             {/* Login Redirect */}
-            <p className="text-sm text-center mt-6 text-gray-400">
+            <p className="break-words text-sm text-center mt-6 text-gray-400">
               Already have an account?{" "}
               <Link
                 to="/login"
@@ -590,12 +590,12 @@ const Register = () => {
 
       {/* Verification Code Modal */}
       {showCodeForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="bg-[#1a1a1a] border border-red-800/40 rounded-2xl p-8 w-full max-w-sm mx-4 shadow-[0_0_30px_rgba(255,0,0,0.2)]">
-            <h2 className="text-xl font-bold text-white text-center mb-2">
+        <div className="glass-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+          <div className="glass-panel glass-dialog bg-[#1a1a1a] border border-red-800/40 rounded-2xl p-5 sm:p-8 w-full max-w-sm mx-4 shadow-[0_0_30px_rgba(255,0,0,0.2)]">
+            <h2 className="break-words text-xl font-bold text-white text-center mb-2">
               Email Verification
             </h2>
-            <p className="text-gray-400 text-sm text-center mb-6">
+            <p className="break-words text-gray-400 text-sm text-center mb-6">
               Enter the verification code sent to <span className="text-red-400">{email}</span>
             </p>
 
@@ -608,11 +608,11 @@ const Register = () => {
               }}
               placeholder="Enter code"
               autoFocus
-              className="w-full px-4 py-3 rounded-md bg-[#121212] text-white text-center text-lg tracking-widest border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
+              className="glass-input w-full px-4 py-3 rounded-md bg-[#121212] text-white text-center text-lg tracking-widest border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
             />
 
             {codeError && (
-              <p className="text-red-500 text-sm text-center mt-2">{codeError}</p>
+              <p className="break-words text-red-500 text-sm text-center mt-2">{codeError}</p>
             )}
 
             <Button

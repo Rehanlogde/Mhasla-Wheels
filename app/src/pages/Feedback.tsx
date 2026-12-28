@@ -66,20 +66,20 @@ const Feedback = () => {
   const loadMore = () => setVisibleCount((prev) => prev + 5);
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white">
+    <div className="glass-page min-h-screen bg-[#121212] text-white">
       <Header onBookRide={() => setIsBookingModalOpen(true)} />
 
       {/* Popup */}
       {showPopup && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-          <div className="bg-[#1e1e1e] border border-red-800/30 p-8 rounded-2xl shadow-[0_0_30px_rgba(255,0,0,0.2)] text-center animate-fade-in">
+        <div className="glass-overlay fixed inset-0 flex items-center justify-center bg-black/50 z-50">
+          <div className="glass-panel bg-[#1e1e1e] border border-red-800/30 p-5 sm:p-8 rounded-2xl shadow-[0_0_30px_rgba(255,0,0,0.2)] text-center animate-fade-in">
             <div className="flex justify-center mb-4">
               <div className="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center">
                 <CheckCircle2 size={36} className="text-white" />
               </div>
             </div>
-            <h2 className="text-2xl font-bold mb-2">Feedback Submitted</h2>
-            <p className="text-gray-400">
+            <h2 className="break-words text-2xl font-bold mb-2">Feedback Submitted</h2>
+            <p className="break-words text-gray-400">
               Thank you for sharing your experience with us!
             </p>
           </div>
@@ -87,12 +87,12 @@ const Feedback = () => {
       )}
 
       {/* Hero Section */}
-      <section className="pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
+      <section className="glass-section pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
         <div className="max-w-4xl mx-auto px-6">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
+          <h1 className="break-words text-4xl md:text-5xl font-extrabold mb-4">
             Customer <span className="text-red-500">Feedback</span>
           </h1>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+          <p className="break-words text-gray-300 text-lg max-w-2xl mx-auto">
             Hear what our customers say and share your experience with us.
           </p>
           {averageRating !== null && (
@@ -108,11 +108,11 @@ const Feedback = () => {
       </section>
 
       {/* Feedback Form */}
-      <section className="py-16 bg-[#141414] border-b border-red-800/10">
+      <section className="glass-section py-16 bg-[#141414] border-b border-red-800/10">
         <div className="max-w-3xl mx-auto px-6">
           <form
             onSubmit={handleSubmit}
-            className="space-y-5 p-8 bg-[#1f1f1f] border border-red-800/30 rounded-2xl shadow-[0_0_25px_rgba(255,0,0,0.1)]"
+            className="glass-panel space-y-5 p-5 sm:p-8 bg-[#1f1f1f] border border-red-800/30 rounded-2xl shadow-[0_0_25px_rgba(255,0,0,0.1)]"
           >
             <Input
               name="name"
@@ -120,7 +120,7 @@ const Feedback = () => {
               value={form.name}
               onChange={handleChange}
               required
-              className="bg-[#121212] border border-red-800/30 text-white placeholder-gray-500"
+              className="glass-input bg-[#121212] border border-red-800/30 text-white placeholder-gray-500"
             />
 
             <div>
@@ -148,7 +148,7 @@ const Feedback = () => {
               value={form.comments}
               onChange={handleChange}
               rows={5}
-              className="bg-[#121212] border border-red-800/30 text-white placeholder-gray-500"
+              className="glass-input bg-[#121212] border border-red-800/30 text-white placeholder-gray-500"
             />
 
             <Button
@@ -163,25 +163,25 @@ const Feedback = () => {
       </section>
 
       {/* Feedback List */}
-      <section className="py-20 bg-[#121212]">
+      <section className="glass-section py-20 bg-[#121212]">
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12">
+          <h2 className="break-words text-3xl font-bold text-center mb-12">
             What Our Customers Say
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 gap-8">
             {feedbacks.length === 0 ? (
-              <p className="text-center text-gray-400 col-span-2">
+              <p className="break-words text-center text-gray-400 col-span-2">
                 No feedback yet. Be the first to share your experience!
               </p>
             ) : (
               feedbacks.slice(0, visibleCount).map((fb) => (
                 <div
                   key={fb.id}
-                  className="bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-6 shadow-[0_0_20px_rgba(255,0,0,0.1)] hover:shadow-[0_0_25px_rgba(255,0,0,0.25)] transition-all"
+                  className="glass-panel bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-6 shadow-[0_0_20px_rgba(255,0,0,0.1)] hover:shadow-[0_0_25px_rgba(255,0,0,0.25)] transition-all"
                 >
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-lg font-semibold">{fb.name}</h3>
+                  <div className="glass-responsive-row flex items-center justify-between mb-3">
+                    <h3 className="break-words text-lg font-semibold">{fb.name}</h3>
                     <div className="flex">
                       {[...Array(5)].map((_, i) => (
                         <Star
@@ -195,9 +195,9 @@ const Feedback = () => {
                       ))}
                     </div>
                   </div>
-                  <p className="text-gray-400 mb-3">{fb.comments}</p>
+                  <p className="break-words text-gray-400 mb-3">{fb.comments}</p>
                   {fb.created_at && (
-                    <p className="text-xs text-gray-500">
+                    <p className="break-words text-xs text-gray-500">
                       {new Date(fb.created_at).toLocaleDateString()}
                     </p>
                   )}

@@ -18,7 +18,7 @@ const PageWrapper = ({ children }: PageWrapperProps) => {
       initial="initial"
       animate="animate"
       exit="exit"
-      className="min-h-screen"
+      className="glass-page min-h-screen"
     >
       {children}
     </motion.div>

@@ -149,15 +149,15 @@ changeemail("")
     changecreateuser(false)
     }
  return (
-  <div>
+  <div className="glass-content glass-panel p-5 sm:p-8">
   <div className="w-full max-w-4xl mb-6">
     <button onClick={()=>giveAdminAcess()}>{
       (allowadminaccess) ? "Remove permission": "Grant permission"
  }
  </button>
-  <h2 className="text-xl font-bold text-white mb-3">Existing Superusers</h2>
+  <h2 className="break-words text-xl font-bold text-white mb-3">Existing Superusers</h2>
 
-  <div className="overflow-x-auto bg-[#111] border border-gray-800 rounded-xl">
+  <div className="glass-panel glass-table-scroll overflow-x-auto bg-[#111] border border-gray-800 rounded-xl">
     <table className="w-full text-sm text-left">
       <thead className="bg-[#1A1A1A] text-gray-300">
         <tr>
@@ -197,10 +197,10 @@ changeemail("")
     </table>
   </div>
 </div>
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4">
+    <div className="glass-page flex items-center justify-center min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4">
     
       <form
-        className="bg-card text-card-foreground shadow-card border border-border rounded-2xl p-8 w-full max-w-sm"
+        className="glass-panel bg-card text-card-foreground shadow-card border border-border rounded-2xl p-5 sm:p-8 w-full max-w-sm"
         onSubmit={(e)=>{
           changecreateuser(true)
           e.preventDefault()
@@ -210,7 +210,7 @@ changeemail("")
 
       >
         {/* Title */}
-        <h1 className="text-3xl font-bold mb-6 text-center text-white">
+        <h1 className="break-words text-3xl font-bold mb-6 text-center text-white">
           Add Superuser 
 
         </h1>
@@ -226,7 +226,7 @@ Superuser's name
             value= {drivername}
             onChange={(value)=>{changedrivername(value.target.value)}}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter username"
           />
         </div>
@@ -239,7 +239,7 @@ Superuser's name
             value={driverlocation}
             onChange={(value) =>changelocation(value.target.value)}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter location"
           />
         </div>
@@ -253,7 +253,7 @@ Superuser's name
             value= {(drivercontactnumber!=0) ?drivercontactnumber : ""}
             onChange={(value) =>changecontactnumber(Number(value.target.value))} 
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter email"
           />
         </div>
@@ -266,7 +266,7 @@ Superuser's name
             value={driveremail}
             onChange={(value) =>changeemail(value.target.value)} 
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter email"
           />
         </div>
@@ -280,7 +280,7 @@ Superuser's name
             value={password}
             onChange={(value) =>changepassword(value.target.value)}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter password"
           />
         </div>

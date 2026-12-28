@@ -337,25 +337,25 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white flex flex-col">
+    <div className="glass-page min-h-screen bg-[#121212] text-white flex flex-col">
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
+      <section className="glass-section pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
         <div className="max-w-3xl mx-auto px-6">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
+          <h1 className="break-words text-4xl md:text-5xl font-extrabold mb-4">
             Login to <span className="text-red-500">Mhasla Wheels</span>
           </h1>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+          <p className="break-words text-gray-300 text-lg max-w-2xl mx-auto">
             Access your account to manage bookings and preferences.
           </p>
         </div>
       </section>
 
       {/* Login Card */}
-      <section className="flex-grow py-16 bg-[#141414] border-b border-red-800/10">
+      <section className="glass-section flex-grow py-16 bg-[#141414] border-b border-red-800/10">
         <div className="max-w-md mx-auto px-6">
-          <div className="bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-8 shadow-[0_0_25px_rgba(255,0,0,0.15)]">
+          <div className="glass-panel bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-5 sm:p-8 shadow-[0_0_25px_rgba(255,0,0,0.15)]">
             {error && (
               <div className="mb-4 text-sm text-red-400 border border-red-700/40 bg-red-900/20 p-2 rounded text-center">
                 {error}
@@ -374,7 +374,7 @@ const Login = () => {
                   required
                   autoComplete="off"
                   placeholder="Enter your email"
-                  className="w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
+                  className="glass-input w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
                 />
               </div>
 
@@ -389,7 +389,7 @@ const Login = () => {
                   required
                   autoComplete="new-password"
                   placeholder="Enter your password"
-                  className="w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
+                  className="glass-input w-full px-4 py-2 rounded-md bg-[#121212] text-white border border-red-800/30 focus:ring-2 focus:ring-red-600 outline-none transition"
                 />
               </div>
 
@@ -421,7 +421,7 @@ const Login = () => {
              
             </div>
 
-            <p className="text-sm text-center mt-6 text-gray-400">
+            <p className="break-words text-sm text-center mt-6 text-gray-400">
               Don’t have an account?{" "}
               <Link
                 to="/register"

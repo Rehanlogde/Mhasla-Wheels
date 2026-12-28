@@ -40,19 +40,19 @@ export default function Driverlogin() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4">
+    <div className="glass-page flex items-center justify-center min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-card text-card-foreground shadow-card border border-border rounded-2xl p-8 w-full max-w-sm"
+        className="glass-panel bg-card text-card-foreground shadow-card border border-border rounded-2xl p-5 sm:p-8 w-full max-w-sm"
       >
         {/* Title */}
-        <h1 className="text-3xl font-bold mb-6 text-center text-white">
+        <h1 className="break-words text-3xl font-bold mb-6 text-center text-white">
           Captain Login
         </h1>
 
         {/* Error */}
         {error && (
-          <p className="mb-4 text-red-500 bg-red-100/10 border border-red-600 rounded p-2 text-center text-sm">
+          <p className="break-words mb-4 text-red-500 bg-red-100/10 border border-red-600 rounded p-2 text-center text-sm">
             {error}
           </p>
         )}
@@ -67,7 +67,7 @@ export default function Driverlogin() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter username"
           />
         </div>
@@ -82,7 +82,7 @@ export default function Driverlogin() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter password"
           />
         </div>

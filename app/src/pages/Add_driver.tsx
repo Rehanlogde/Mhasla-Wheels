@@ -47,9 +47,9 @@ import { toast } from "sonner";
         }
     }
  return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4">
+    <div className="glass-page flex items-center justify-center min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4">
       <form
-        className="bg-card text-card-foreground shadow-card border border-border rounded-2xl p-8 w-full max-w-sm"
+        className="glass-panel bg-card text-card-foreground shadow-card border border-border rounded-2xl p-5 sm:p-8 w-full max-w-sm"
         onSubmit={(e)=>{
           changecreateuser(true)
           e.preventDefault()
@@ -59,7 +59,7 @@ import { toast } from "sonner";
 
       >
         {/* Title */}
-        <h1 className="text-3xl font-bold mb-6 text-center text-white">
+        <h1 className="break-words text-3xl font-bold mb-6 text-center text-white">
           Add Driver in your empire
         </h1>
 
@@ -74,7 +74,7 @@ import { toast } from "sonner";
             value= {drivername}
             onChange={(value)=>{changedrivername(value.target.value)}}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter username"
           />
         </div>
@@ -86,7 +86,7 @@ import { toast } from "sonner";
             type="text"
             onChange={(value) =>changelocation(value.target.value)}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter location"
           />
         </div>
@@ -99,7 +99,7 @@ import { toast } from "sonner";
             type="number"
             onChange={(value) =>changecontactnumber(Number(value.target.value))} 
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter email"
           />
         </div>
@@ -111,7 +111,7 @@ import { toast } from "sonner";
             type="email"
             onChange={(value) =>changeemail(value.target.value)} 
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter email"
           />
         </div>
@@ -124,7 +124,7 @@ import { toast } from "sonner";
             type="text"
             onChange={(value) =>changepassword(value.target.value)}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter password"
           />
         </div>

@@ -417,7 +417,7 @@ const Services = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white flex flex-col">
+    <div className="glass-page min-h-screen bg-[#121212] text-white flex flex-col">
       {/* ✅ Dynamic Meta Tags */}
       {meta && (
         <Helmet>
@@ -458,31 +458,31 @@ const Services = () => {
       <Header onBookRide={() => setIsBookingModalOpen(true)} />
 
       {/* Hero Section */}
-      <section className="pt-24 md:pt-32 pb-20 bg-[#1a1a1a] text-center border-b border-red-800/20">
+      <section className="glass-section pt-24 md:pt-32 pb-20 bg-[#1a1a1a] text-center border-b border-red-800/20">
         <div className="max-w-4xl mx-auto container-padding">
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
+          <h1 className="break-words text-4xl md:text-6xl font-extrabold mb-4">
             Our <span className="text-red-500">Services</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="break-words text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
             Premium transportation solutions — crafted for comfort, safety, and style.
           </p>
         </div>
       </section>
 
       {/* Services Grid */}
-      <section className="section-padding bg-[#181818] text-gray-200">
-        <div className="max-w-6xl mx-auto container-padding grid grid-cols-1 md:grid-cols-2 gap-10">
+      <section className="glass-section section-padding bg-[#181818] text-gray-200">
+        <div className="min-w-0 max-w-6xl mx-auto container-padding grid grid-cols-1 md:grid-cols-2 gap-10">
           {services.map((service, index) => (
             <div
               key={index}
-              className="bg-[#1e1e1e] border border-red-800/30 p-8 rounded-2xl hover:shadow-[0_0_25px_rgba(255,0,0,0.3)] transition-all"
+              className="glass-panel bg-[#1e1e1e] border border-red-800/30 p-5 sm:p-8 rounded-2xl hover:shadow-[0_0_25px_rgba(255,0,0,0.3)] transition-all"
             >
               <div className="w-14 h-14 bg-red-600 text-white rounded-xl flex items-center justify-center mb-5">
                 <service.icon size={28} />
               </div>
 
-              <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-              <p className="text-gray-400 mb-5">{service.description}</p>
+              <h3 className="break-words text-2xl font-bold mb-3">{service.title}</h3>
+              <p className="break-words text-gray-400 mb-5">{service.description}</p>
 
               <ul className="space-y-2 mb-6">
                 {service.features.map((feature, idx) => (
@@ -493,7 +493,7 @@ const Services = () => {
                 ))}
               </ul>
 
-              <div className="flex items-center justify-between pt-4 border-t border-red-800/20">
+              <div className="glass-responsive-row flex items-center justify-between pt-4 border-t border-red-800/20">
                 <span className="text-lg font-semibold text-red-400">
                   {service.price}
                 </span>
@@ -511,22 +511,22 @@ const Services = () => {
       </section>
 
       {/* Why Choose Us */}
-      <section className="section-padding bg-[#141414] border-y border-red-800/10">
+      <section className="glass-section section-padding bg-[#141414] border-y border-red-800/10">
         <div className="max-w-6xl mx-auto container-padding text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12">
+          <h2 className="break-words text-3xl md:text-4xl font-bold mb-12">
             Why Choose <span className="text-red-500">Mhasla Wheels?</span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {whyChooseUs.map((item, index) => (
               <div
                 key={index}
-                className="bg-[#1f1f1f] border border-red-800/30 p-8 rounded-xl hover:-translate-y-1 transition"
+                className="glass-panel bg-[#1f1f1f] border border-red-800/30 p-5 sm:p-8 rounded-xl hover:-translate-y-1 transition"
               >
                 <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-5">
                   <item.icon size={28} />
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
-                <p className="text-gray-400 text-sm">{item.description}</p>
+                <h3 className="break-words text-xl font-semibold mb-3">{item.title}</h3>
+                <p className="break-words text-gray-400 text-sm">{item.description}</p>
               </div>
             ))}
           </div>
@@ -534,12 +534,12 @@ const Services = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-padding bg-[#1a1a1a] text-center">
+      <section className="glass-section section-padding bg-[#1a1a1a] text-center">
         <div className="max-w-3xl mx-auto container-padding">
-          <h2 className="text-4xl font-bold mb-6">
+          <h2 className="break-words text-4xl font-bold mb-6">
             Ready to <span className="text-red-400">Book Your Ride?</span>
           </h2>
-          <p className="text-lg mb-10 text-gray-300">
+          <p className="break-words text-lg mb-10 text-gray-300">
             Contact us now to schedule your trip or get a custom quote.
           </p>
           <Button

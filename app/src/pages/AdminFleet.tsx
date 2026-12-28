@@ -54,19 +54,19 @@ else{
   }
   return (
     <div className="max-w-5xl mx-auto p-4 space-y-6">
-      <h2 className="text-3xl font-bold text-white mb-8 border-l-4 border-red-600 pl-4">
+      <h2 className="break-words text-3xl font-bold text-white mb-8 border-l-4 border-red-600 pl-4">
         Fleet Inventory
       </h2>
 
-      <div className="grid grid-cols-1 gap-6">
+      <div className="min-w-0 grid grid-cols-1 gap-6">
         {vehiclesdata.map((vehicle: any) => (
           /* Main Card Container matching your wireframe structure */
           <div
             key={vehicle.vehicleid}
-            className="bg-[#111] border border-gray-800 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-8 hover:bg-[#151515] transition-all"
+            className="glass-panel bg-[#111] border border-gray-800 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-8 hover:bg-[#151515] transition-all"
           >
             {/* 1. Image Section - Using imagename from your data */}
-            <div className="w-full md:w-64 h-40 bg-black rounded-xl overflow-hidden flex items-center justify-center border border-gray-800">
+            <div className="glass-panel w-full md:w-64 h-40 bg-black rounded-xl overflow-hidden flex items-center justify-center border border-gray-800">
               <img
                 src={vehicle.imagepath}
                 alt={vehicle.vehiclename}
@@ -79,13 +79,13 @@ else{
             </div>
 
             {/* 2. Content Section - Row based approach */}
-            <div className="flex-1 w-full">
-              <div className="flex justify-between items-start mb-4">
+            <div className="min-w-0 flex-1 w-full">
+              <div className="glass-responsive-row flex justify-between items-start mb-4">
                 <div>
-                  <h3 className="text-2xl font-bold text-white capitalize tracking-tight">
+                  <h3 className="break-words text-2xl font-bold text-white capitalize tracking-tight">
                     {vehicle.vehiclename}
                   </h3>
-                  <p className="text-gray-500 text-xs font-mono">
+                  <p className="break-words text-gray-500 text-xs font-mono">
                     ID: {vehicle.vehicleid}
                   </p>
                 </div>
@@ -126,22 +126,22 @@ else{
               </div>
 
               {/* Data Attributes Row */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-t border-gray-800">
+              <div className="min-w-0 grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-t border-gray-800">
                 <div>
-                  <p className="text-gray-500 text-[10px] uppercase font-bold">Capacity</p>
-                  <p className="text-lg font-semibold text-gray-200">{vehicle.capacity} Seats</p>
+                  <p className="break-words text-gray-500 text-[10px] uppercase font-bold">Capacity</p>
+                  <p className="break-words text-lg font-semibold text-gray-200">{vehicle.capacity} Seats</p>
                 </div>
                 <div>
-                  <p className="text-gray-500 text-[10px] uppercase font-bold">Model Year</p>
-                  <p className="text-lg font-semibold text-gray-200">{vehicle.year}</p>
+                  <p className="break-words text-gray-500 text-[10px] uppercase font-bold">Model Year</p>
+                  <p className="break-words text-lg font-semibold text-gray-200">{vehicle.year}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500 text-[10px] uppercase font-bold">Safety</p>
-                  <p className="text-lg font-semibold text-gray-200">{vehicle.vehiclesafety}</p>
+                  <p className="break-words text-gray-500 text-[10px] uppercase font-bold">Safety</p>
+                  <p className="break-words text-lg font-semibold text-gray-200">{vehicle.vehiclesafety}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500 text-[10px] uppercase font-bold">Pricing</p>
-                  <p className="text-xl font-bold text-red-500">₹{vehicle.priceperkm}<span className="text-xs text-gray-500">/km</span></p>
+                  <p className="break-words text-gray-500 text-[10px] uppercase font-bold">Pricing</p>
+                  <p className="break-words text-xl font-bold text-red-500">₹{vehicle.priceperkm}<span className="text-xs text-gray-500">/km</span></p>
                 </div>
               </div>
             </div>
@@ -151,14 +151,14 @@ else{
         {/* Empty State */}
         {vehiclesdata.length === 0 && (
           <div className="text-center py-20 border-2 border-dashed border-gray-800 rounded-2xl">
-            <p className="text-gray-500">No vehicles found in the fleet.</p>
+            <p className="break-words text-gray-500">No vehicles found in the fleet.</p>
           </div>
         )}
       </div>
 
 
    {vehicletoedit && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div className="glass-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
           <div className="w-full max-w-2xl">
             {/* Pass the data and a function to close the form */}
            <EditFleet

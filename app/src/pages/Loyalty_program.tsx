@@ -26,7 +26,7 @@ uniqueusernames = [...new Set(usernames)];
     }
     
     return (
-        <div>
+        <div className="glass-content glass-panel p-5 sm:p-8">
             this is tthe loyalty proograam sectiin
         </div>
     )

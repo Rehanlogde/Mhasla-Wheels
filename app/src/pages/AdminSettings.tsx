@@ -283,7 +283,7 @@ export default function AdminSettings() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-red-500">Admin Settings</h2>
+      <h2 className="break-words text-2xl font-bold text-red-500">Admin Settings</h2>
 
       {message && (
         <div className="p-3 rounded bg-red-500/10 border-l-4 border-red-600 text-sm text-gray-200">
@@ -294,7 +294,7 @@ export default function AdminSettings() {
       {/* Settings Form */}
       <form
         onSubmit={handleSubmit}
-        className="max-w-2xl mx-auto bg-[#111] p-6 rounded-xl border border-gray-800 shadow-xl space-y-5"
+        className="glass-panel max-w-2xl mx-auto bg-[#111] p-6 rounded-xl border border-gray-800 shadow-xl space-y-5"
       >
         <div>
           <label className="text-sm font-semibold text-gray-300">Phone</label>
@@ -303,7 +303,7 @@ export default function AdminSettings() {
             name="phone"
             value={form.phone || ""}
             onChange={handleChange}
-            className="mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
+            className="glass-input mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
           />
         </div>
 
@@ -314,7 +314,7 @@ export default function AdminSettings() {
             name="email"
             value={form.email || ""}
             onChange={handleChange}
-            className="mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
+            className="glass-input mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
           />
         </div>
 
@@ -325,7 +325,7 @@ export default function AdminSettings() {
             value={form.address || ""}
             onChange={handleChange}
             rows={3}
-            className="mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
+            className="glass-input mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
           />
         </div>
 
@@ -339,7 +339,7 @@ export default function AdminSettings() {
             value={form.whatsapp_link || ""}
             onChange={handleChange}
             placeholder="https://wa.me/..."
-            className="mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
+            className="glass-input mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
           />
         </div>
 
@@ -353,7 +353,7 @@ export default function AdminSettings() {
             value={form.instagram_link || ""}
             onChange={handleChange}
             placeholder="https://instagram.com/..."
-            className="mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
+            className="glass-input mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
           />
         </div>
 
@@ -367,7 +367,7 @@ export default function AdminSettings() {
             value={form.facebook_link || ""}
             onChange={handleChange}
             placeholder="https://facebook.com/..."
-            className="mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
+            className="glass-input mt-1 w-full p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
           />
         </div>
 

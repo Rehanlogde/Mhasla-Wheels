@@ -1,0 +1,166 @@
+/* Shared dark glass surfaces. Opaque fallback remains readable without blur. */
+:root {
+  color-scheme: dark;
+  --glass-fill: rgba(8, 9, 12, 0.82);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-radius: clamp(1rem, 2vw, 1.75rem);
+}
+
+body {
+  min-width: 280px;
+  background: #08090c;
+}
+
+.glass-page {
+  min-width: 0;
+  min-height: 100svh;
+  color: #f5f5f7;
+  background: radial-gradient(ellipse at 5% 0%, rgba(153, 27, 27, 0.2), transparent 48%),
+    radial-gradient(ellipse at 95% 30%, rgba(71, 85, 105, 0.18), transparent 50%), #08090c;
+}
+
+.glass-page .glass-page {
+  background: transparent;
+}
+
+/* Nested management forms need breathing room without an extra full screen. */
+.glass-dashboard-content .glass-page {
+  min-height: auto;
+  padding-block: 1.5rem;
+}
+.glass-page.flex.items-center.justify-center { padding-block: 2rem; }
+
+.glass-panel,
+.about-page > .glass-section:not(:first-of-type),
+.glass-header {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--glass-radius);
+  box-shadow: 0 16px 48px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .glass-panel,
+  .about-page > .glass-section:not(:first-of-type),
+  .glass-header {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 60%), rgba(5, 6, 9, 0.72);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+
+.glass-section {
+  /* Page sections frame content; only individual cards use glass surfaces. */
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  width: calc(100% - clamp(1.5rem, 4vw, 4rem));
+  max-width: 1600px;
+  margin: clamp(0.75rem, 2vw, 2rem) auto;
+  min-width: 0;
+}
+
+.glass-section + .glass-section { margin-top: 0; }
+.glass-section:not(:first-of-type) { padding-block: clamp(2rem, 5vw, 5rem); }
+.glass-section:first-of-type { padding-top: clamp(8rem, 14vw, 10rem); }
+.glass-content { width: 100%; min-width: 0; }
+.glass-panel { min-width: 0; }
+.glass-header { margin: 0.75rem; }
+.glass-header nav { min-width: 0; }
+
+.glass-page :where(main, form, fieldset, section) { min-width: 0; }
+.glass-page :where(h1, h2, h3, p, label) { overflow-wrap: anywhere; }
+.glass-page :where(.grid, .flex) > :where(div, form, section) { min-width: 0; }
+.glass-page :where(img, video, iframe) { max-width: 100%; }
+
+.glass-input {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.45);
+  color: #f5f5f7;
+  color-scheme: dark;
+}
+.glass-input::placeholder { color: #9ca3af; }
+.glass-input:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+}
+.glass-input option { background: #111318; color: #fff; }
+.glass-input:disabled { opacity: 0.6; }
+
+.glass-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: #57515a transparent;
+  scrollbar-width: thin;
+}
+.glass-table-scroll table { min-width: 640px; background-color: transparent; }
+.glass-table-scroll th { white-space: nowrap; }
+.glass-table-scroll :where(td, th) { vertical-align: top; }
+.glass-table-scroll td { overflow-wrap: anywhere; }
+
+.glass-overlay { padding: 1rem; overflow-y: auto; }
+.glass-dialog {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.glass-responsive-row { flex-wrap: wrap; }
+.glass-responsive-row > :where(input, select) { min-width: 0; }
+
+.glass-page :where(button, a[role="button"]) { touch-action: manipulation; }
+.glass-page button:not([role="checkbox"]):not([role="switch"]) { min-height: 44px; }
+.glass-page :where(a, button):focus-visible { outline: 2px solid #f87171; outline-offset: 4px; }
+
+.glass-dashboard-content { width: 100%; max-width: 1440px; margin-inline: auto; padding: clamp(1rem, 3vw, 2rem); }
+.glass-booking-row > div { flex: 1 1 12rem; }
+.glass-booking-row > button { margin-left: auto; }
+.glass-page footer { margin-top: 1.5rem; }
+.glass-footer {
+  width: calc(100% - clamp(1.5rem, 4vw, 4rem));
+  max-width: 1600px;
+  margin: 1.5rem auto;
+  overflow-wrap: anywhere;
+}
+.glass-footer a { min-width: 0; }
+.glass-footer svg { flex-shrink: 0; }
+
+/* Keep portal-based forms and their scroll area inside small viewports. */
+.glass-overlay > .glass-panel { max-height: calc(100dvh - 2rem); }
+
+@media (max-width: 639px) {
+  .glass-input { font-size: 16px; }
+  .glass-section :where(.px-6, .container-padding) { padding-inline: 1rem; }
+  .glass-section h1 { font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1.15; }
+  .glass-section h2 { font-size: clamp(1.4rem, 6vw, 1.875rem); }
+  .glass-panel .glass-panel { box-shadow: none; }
+  .glass-header { margin: 0.5rem; }
+  .glass-panel :where(button, a) { overflow-wrap: anywhere; }
+  .glass-overlay > .glass-dialog { margin-inline: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-page *, .glass-page *::before, .glass-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel, .glass-header, .about-page > .glass-section:not(:first-of-type) {
+    background: #101114;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

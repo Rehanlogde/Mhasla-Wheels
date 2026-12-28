@@ -330,21 +330,21 @@ const Footer = () => {
 
   if (loading) {
     return (
-      <footer className="bg-[#0b0b0b] text-center text-gray-400 py-10">
+      <footer className="glass-panel glass-footer text-center text-gray-400 py-10">
         Loading footer...
       </footer>
     );
   }
 
   return (
-    <footer className="relative bg-gradient-to-br from-black via-[#0b0b0b] to-[#2a0000] text-gray-200">
-      <div className="relative max-w-7xl mx-auto px-6 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+    <footer className="glass-panel glass-footer relative text-gray-200">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
             <Link to="/" className="flex items-center gap-4 mb-4">
               <img src="/splash-logo.png" className="h-14 w-14 bg-white rounded-full p-1" />
-              <span className="text-3xl font-bold">Mhasla Wheels</span>
+              <span className="text-xl sm:text-3xl font-bold">Mhasla Wheels</span>
             </Link>
 
             {settings.phone && (
@@ -358,7 +358,7 @@ const Footer = () => {
               </a>
             )}
             {settings.address && (
-              <p className="flex items-center gap-2 text-gray-400">
+              <p className="break-words flex items-center gap-2 text-gray-400">
                 <MapPin size={16} /> {settings.address}
               </p>
             )}
@@ -366,7 +366,7 @@ const Footer = () => {
 
           {/* Links */}
           <div>
-            <h3 className="text-xl font-semibold mb-4">Quick Links</h3>
+            <h3 className="break-words text-xl font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               {quickLinks.map((l) => (
                 <li key={l.name}>
@@ -380,7 +380,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="text-xl font-semibold mb-4">Get in Touch</h3>
+            <h3 className="break-words text-xl font-semibold mb-4">Get in Touch</h3>
 
             <div className="space-y-3">
               {contactnumber && whatsappLink && (
@@ -411,7 +411,7 @@ const Footer = () => {
         <div className="border-t border-red-800/40 my-10" />
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-gray-400">
+          <p className="break-words text-sm text-gray-400">
             © {currentYear} Mhasla Wheels. All rights reserved.
           </p>
 

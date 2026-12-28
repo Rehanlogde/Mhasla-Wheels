@@ -56,12 +56,12 @@ const CompleteProfile = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-yellow-400 to-yellow-600 px-4">
-      <div className="bg-white shadow-xl rounded-xl p-8 w-full max-w-md">
-        <h1 className="text-2xl font-bold text-center text-gray-800 mb-2">
+    <div className="glass-page flex items-center justify-center min-h-screen bg-gradient-to-br from-yellow-400 to-yellow-600 px-4">
+      <div className="glass-panel shadow-xl rounded-xl p-5 sm:p-8 w-full max-w-md">
+        <h1 className="break-words text-2xl font-bold text-center text-white mb-2">
           Complete Your Profile
         </h1>
-        <p className="text-sm text-center text-gray-600 mb-6">
+        <p className="break-words text-sm text-center text-gray-300 mb-6">
           Logged in as <span className="font-medium">{customer.email}</span>
         </p>
 
@@ -79,7 +79,7 @@ const CompleteProfile = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-yellow-500"
+              className="glass-input w-full px-3 py-2 border rounded focus:ring-2 focus:ring-yellow-500"
             />
           </div>
 

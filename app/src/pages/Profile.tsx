@@ -100,8 +100,8 @@
       return (
         <>
           <Header />
-          <main className="min-h-screen bg-[#121212] text-white flex items-center justify-center">
-            <p className="text-gray-400">Loading...</p>
+          <main className="glass-page min-h-screen bg-[#121212] text-white flex items-center justify-center">
+            <p className="break-words text-gray-400">Loading...</p>
           </main>
           <Footer />
         </>
@@ -115,17 +115,17 @@
       <>
         <Header />
 
-       <main className="min-h-screen bg-[#121212] text-white px-4 pt-32 md:pt-40 pb-20">
-          <div className="bg-[#1f1f1f] border border-red-800/30 shadow-[0_0_25px_rgba(255,0,0,0.15)] rounded-2xl p-6 sm:p-8 w-full max-w-3xl mx-auto text-center animate-fade-in">
+       <main className="glass-page min-h-screen bg-[#121212] text-white px-4 pt-32 md:pt-40 pb-20">
+          <div className="glass-panel bg-[#1f1f1f] border border-red-800/30 shadow-[0_0_25px_rgba(255,0,0,0.15)] rounded-2xl p-6 sm:p-8 w-full max-w-3xl mx-auto text-center animate-fade-in">
             {/* Profile Info */}
             <div className="mb-8">
               <div className="w-24 h-24 mx-auto flex items-center justify-center rounded-full bg-red-600 text-white text-3xl font-bold shadow-[0_0_20px_rgba(255,0,0,0.4)] mb-4">
                 {displayName.charAt(0).toUpperCase()}
               </div>
-              <h1 className="text-3xl font-extrabold mb-1">
+              <h1 className="break-words text-3xl font-extrabold mb-1">
                 Welcome, <span className="text-red-400">{displayName}</span> 👋
               </h1>
-              <p className="text-gray-400">
+              <p className="break-words text-gray-400">
                 Logged in as:{" "}
                 <span className="text-gray-200 font-medium">{customer.email}</span>
               </p>
@@ -145,7 +145,7 @@
   {/* Progress Goal Text */}
   {credits < 1000 && (
     <div className="animate-pulse">
-      <p className="text-[10px]  uppercase tracking-[0.15em] text-gray-500 font-medium">
+      <p className="break-words text-[10px] uppercase tracking-[0.15em] text-gray-500 font-medium">
         Need <span className="text-red-400 font-bold">{(1000 - credits).toLocaleString()}</span> more for your next reward
       </p>
     </div>
@@ -154,18 +154,18 @@
   <br />
   
             {/* My Bookings */}
-            <h2 className="text-xl font-bold text-white mb-5 border-b border-red-800/30 pb-2">
+            <h2 className="break-words text-xl font-bold text-white mb-5 border-b border-red-800/30 pb-2">
               My Bookings
             </h2>
 
             {loading ? (
-              <p className="text-gray-400 mb-4">Loading your bookings...</p>
+              <p className="break-words text-gray-400 mb-4">Loading your bookings...</p>
             ) : fetchError ? (
-              <p className="text-red-500 mb-4">{fetchError}</p>
+              <p className="break-words text-red-500 mb-4">{fetchError}</p>
             ) : bookings.length === 0 ? (
-              <p className="text-gray-400 mb-4">No bookings yet.</p>
+              <p className="break-words text-gray-400 mb-4">No bookings yet.</p>
             ) : (
-              <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 mb-6">
+              <div className="glass-table-scroll overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 mb-6">
                 <table className="min-w-[700px] w-full border-collapse text-sm text-left">
                   <thead>
                     <tr className="bg-[#181818] border-b border-red-800/30 text-gray-300">

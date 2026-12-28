@@ -12,10 +12,10 @@ export default function AuthCallback() {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#121212] text-white">
-      <div className="p-6 bg-[#1f1f1f] rounded-xl shadow text-center">
-        <p className="mb-2 text-lg font-semibold">Finalizing sign-in…</p>
-        <p className="text-sm text-gray-400">
+    <div className="glass-page min-h-screen flex items-center justify-center bg-[#121212] text-white">
+      <div className="glass-panel p-6 bg-[#1f1f1f] rounded-xl shadow text-center">
+        <p className="break-words mb-2 text-lg font-semibold">Finalizing sign-in…</p>
+        <p className="break-words text-sm text-gray-400">
           Redirecting you to your profile.
         </p>
       </div>

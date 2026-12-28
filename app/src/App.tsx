@@ -22,10 +22,12 @@ import AuthCallback from "./pages/AuthCallback";
 // ✅ Admin pages
 import AdminLogin from "./pages/AdminLogin";
 import AdminBookings from "./pages/AdminBookings";
+import ProfitCalcPage from "./pages/profitcalcpage";
 import AdminFleet from "@/pages/AdminFleet";
 import AdminSettings from "@/pages/AdminSettings";
 import AdminMetadataConsole from "./pages/AdminMetadataConsole";
 import AdminLayout from "./layouts/AdminLayout";
+import AdminCreateBooking from "./pages/AdminCreateBooking";
 import Adddriverelement from "./pages/Add_driver";
 import Map from "./pages/mapview"
 import Addvehicles from "./pages/Add_vehicles";
@@ -80,7 +82,7 @@ const App = () => {
 
         {/* Main App Content cross-fades in */}
         <div
-          className={`min-h-screen bg-gradient-to-br from-primary to-primary-dark
+          className={`glass-page min-h-screen
             transition-opacity duration-1000
             ${startFadeIn ? "opacity-100" : "opacity-0"}`}
         >
@@ -108,8 +110,14 @@ const App = () => {
 
               {/* 🛠️ Admin routes */}
               <Route path="/admin/login" element={<AdminLogin />} />
+              <Route element={<AdminLayout />}>
+                <Route path="/createbookingadmin" element={<AdminCreateBooking />} />
+                <Route path="/mapview" element={<Map />} />
+              </Route>
               <Route path="/admin" element={<AdminLayout />}>
                 <Route path="bookings" element={<AdminBookings />} />
+                <Route path="createbooking" element={<BookingPage isadmin = {true} />} />
+                <Route path="net-profit" element={<ProfitCalcPage />} />
                 <Route path="loyaltyProgram" element= {<LoyaltyProgram />}/>
                 <Route path="Fares-list" element = {<FaresAdmin />}/>
                 <Route path="fleet" element={<AdminFleet />} />
@@ -133,13 +141,14 @@ const App = () => {
 </Route><Route path="/superuser/login" element={<Superuserlogin />} />
 <Route path="/superuser" element={<Superuserlayout />}>
 <Route path="scanner" element = {< Scanner/>}/>
+     <Route path="createbooking" element={<BookingPage issuperuser = {true} />} />             
+    <Route path="createbookingsuperuser" element={<AdminCreateBooking />} />
+               
   <Route path="bookings" element={<Superuser_booking />} />
   <Route path="payments" element={<Superuser_payment />}/>
 </Route>
 
 
-
-.<Route path="/mapview" element = {<Map /  >} />
 
               {/* 🚫 Catch-all route */}
               <Route path="*" element={<NotFound />} />

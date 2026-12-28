@@ -281,15 +281,15 @@ export default function MetadataUpdation() {
   };
 
   return (
-    <section className="mx-auto w-full max-w-5xl">
-      <div className="overflow-hidden rounded-[28px] border border-red-950/70 bg-[#111111] shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
+    <section className="glass-section mx-auto w-full max-w-5xl">
+      <div className="glass-panel overflow-hidden rounded-[28px] border border-red-950/70 bg-[#111111] shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
         <div className="relative border-b border-gray-800 bg-[radial-gradient(circle_at_top_left,_rgba(220,38,38,0.18),_transparent_35%),linear-gradient(135deg,_rgba(24,24,27,0.98),_rgba(10,10,10,1))] px-6 py-7 sm:px-8">
           <div className="absolute inset-0 bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.02),transparent)]" />
           <div className="relative flex justify-center">
             <div className="space-y-3 text-center">
              
               <div className="mx-auto text-center">
-                <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h1 className="break-words text-3xl font-bold tracking-tight text-white sm:text-4xl">
                   Update Metadata
                 </h1>
                 
@@ -301,7 +301,7 @@ export default function MetadataUpdation() {
         </div>
 
         <div className="bg-[#0d0d0d] px-6 py-6 sm:px-8 sm:py-8">
-          <div className="grid gap-5">
+          <div className="min-w-0 grid gap-5">
             {metadataFields.map((field, index) => {
               const InputTag = field.multiline ? "textarea" : "input";
 

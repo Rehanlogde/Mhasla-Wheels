@@ -110,22 +110,22 @@ const ThankYou = () => {
   return "N/A";
 };
   return (
-    <div className="min-h-screen bg-[#121212] text-white flex flex-col">
+    <div className="glass-page min-h-screen bg-[#121212] text-white flex flex-col">
       {/* Header */}
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
+      <section className="glass-section pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
         <div className="max-w-3xl mx-auto px-6">
           <div className="flex justify-center mb-6">
             <div className="bg-red-600/20 border border-red-800/40 rounded-full p-6 shadow-[0_0_25px_rgba(255,0,0,0.2)]">
               <CheckCircle className="text-red-500" size={70} />
             </div>
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 text-white">
+          <h1 className="break-words text-4xl md:text-5xl font-extrabold mb-4 text-white">
             Booking Confirmed!
           </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="break-words text-gray-400 text-lg max-w-2xl mx-auto">
             {booking ? (
               <>
                 Thank you,{" "}
@@ -160,10 +160,10 @@ const ThankYou = () => {
       </section>
 
       {/* Thank You Card Section */}
-      <section className="flex-grow py-16 bg-[#141414] border-b border-red-800/10">
+      <section className="glass-section flex-grow py-16 bg-[#141414] border-b border-red-800/10">
         <div className="max-w-md mx-auto px-6">
-          <div className="bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-8 text-center shadow-[0_0_25px_rgba(255,0,0,0.15)]">
-            <h2 className="text-2xl font-semibold mb-4 text-white">
+          <div className="glass-panel bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-5 sm:p-8 text-center shadow-[0_0_25px_rgba(255,0,0,0.15)]">
+            <h2 className="break-words text-2xl font-semibold mb-4 text-white">
               Your Booking Details
             </h2>
             {booking ? (
@@ -190,7 +190,7 @@ const ThankYou = () => {
                 )}
               </div>
             ) : (
-              <p className="text-gray-400 mb-6">
+              <p className="break-words text-gray-400 mb-6">
                 We’ve received your booking and will confirm shortly.
               </p>
             )}

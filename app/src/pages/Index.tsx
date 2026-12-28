@@ -129,20 +129,20 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white">
+    <div className="glass-page min-h-screen bg-[#121212] text-white">
       <Header />
 
-      <section className="relative min-h-[80vh] md:min-h-screen flex flex-col justify-center items-center text-center bg-[#181818] pt-20 pb-10 md:pt-32 md:pb-16 px-4 border-b border-red-800/20">
+      <section className="glass-section relative min-h-[80vh] md:min-h-screen flex flex-col justify-center items-center text-center bg-[#181818] pt-20 pb-10 md:pt-32 md:pb-16 px-4 border-b border-red-800/20">
         <img
           src="/splash-logo.png"
           alt="Mhasla Wheels Logo"
           className="w-28 h-28 md:w-40 md:h-40 mb-6 md:mb-10 rounded-full shadow-[0_0_40px_rgba(255,0,0,0.4)]"
         />
 
-        <h1 className="text-3xl md:text-5xl font-extrabold mb-3 md:mb-4 leading-tight">
+        <h1 className="break-words text-3xl md:text-5xl font-extrabold mb-3 md:mb-4 leading-tight">
           Your Ride, Your Way in <span className="text-red-500">Mhasla</span>
         </h1>
-        <p className="text-base md:text-lg text-gray-300 max-w-2xl mx-auto mb-6 md:mb-8 px-2">
+        <p className="break-words text-base md:text-lg text-gray-300 max-w-2xl mx-auto mb-6 md:mb-8 px-2">
           Reliable, comfortable, and affordable transportation tailored for you.
         </p>
 
@@ -165,40 +165,40 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="section-padding bg-[#181818]">
+      <section className="glass-section section-padding bg-[#181818]">
         <div className="max-w-6xl mx-auto container-padding text-center">
-          <h2 className="text-3xl font-bold mb-10">Our Services</h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <h2 className="break-words text-3xl font-bold mb-10">Our Services</h2>
+          <div className="min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8">
             {services.map((service, index) => (
               <div
                 key={index}
-                className="bg-[#1f1f1f] border border-red-800/30 rounded-xl p-8"
+                className="glass-panel bg-[#1f1f1f] border border-red-800/30 rounded-xl p-5 sm:p-8"
               >
                 <div className="w-14 h-14 mx-auto mb-4 bg-red-600 rounded-full flex items-center justify-center">
                   <service.icon size={26} />
                 </div>
-                <h3 className="text-lg font-semibold">{service.title}</h3>
-                <p className="text-gray-400 text-sm mt-2">{service.description}</p>
+                <h3 className="break-words text-lg font-semibold">{service.title}</h3>
+                <p className="break-words text-gray-400 text-sm mt-2">{service.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-padding bg-[#141414]">
+      <section className="glass-section section-padding bg-[#141414]">
         <div className="max-w-6xl mx-auto container-padding text-center">
-          <h2 className="text-3xl font-bold mb-8">Fleet Preview</h2>
+          <h2 className="break-words text-3xl font-bold mb-8">Fleet Preview</h2>
 
           {loadingFleet ? (
-            <p className="text-gray-400">Loading fleet...</p>
+            <p className="break-words text-gray-400">Loading fleet...</p>
           ) : fleet.length === 0 ? (
-            <p className="text-gray-400">No vehicles available.</p>
+            <p className="break-words text-gray-400">No vehicles available.</p>
           ) : (
             <div className="flex flex-wrap justify-center gap-8">
               {fleet.map((vehicle, index) => (
                 <div
                   key={vehicle.id || index}
-                  className="w-full sm:w-[320px] bg-[#1e1e1e] border border-red-800/30 rounded-xl overflow-hidden hover:shadow-[0_0_20px_rgba(255,0,0,0.25)] hover:-translate-y-2 transition-all duration-500"
+                  className="glass-panel w-full sm:w-[320px] bg-[#1e1e1e] border border-red-800/30 rounded-xl overflow-hidden hover:shadow-[0_0_20px_rgba(255,0,0,0.25)] hover:-translate-y-2 transition-all duration-500"
                 >
                   <div className="h-48 bg-[#2a2a2a] relative">
                     <img
@@ -214,8 +214,8 @@ const Index = () => {
                   </div>
 
                   <div className="p-6 text-left">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-xl font-semibold">
+                    <div className="glass-responsive-row flex items-center justify-between mb-2">
+                      <h3 className="break-words text-xl font-semibold">
                         {vehicle.vehiclename || "Premium cab"}
                       </h3>
                       <div className="flex items-center">
@@ -224,7 +224,7 @@ const Index = () => {
                       </div>
                     </div>
 
-                    <p className="text-gray-400 text-sm mb-4">
+                    <p className="break-words text-gray-400 text-sm mb-4">
                       {vehicle.vehiclesafety || "none"}
                     </p>
 
@@ -238,7 +238,7 @@ const Index = () => {
                       {vehicle.year ? `${vehicle.year} Year Purchased` : "Varies"}
                     </div>
 
-                    <div className="flex justify-between items-center border-t border-red-800/20 pt-4">
+                    <div className="glass-responsive-row flex justify-between items-center border-t border-red-800/20 pt-4">
                       <span className="text-red-400 font-semibold">
                         {vehicle.priceperkm ? `Rs${vehicle.priceperkm}/km` : "Rs 500/km"}
                       </span>
@@ -254,22 +254,22 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="section-padding bg-[#181818]">
+      <section className="glass-section section-padding bg-[#181818]">
         <div className="max-w-6xl mx-auto container-padding text-center">
-          <h2 className="text-3xl font-bold mb-10">
+          <h2 className="break-words text-3xl font-bold mb-10">
             Why Choose <span className="text-red-500">Mhasla Wheels?</span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8">
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="bg-[#1e1e1e] border border-red-800/30 rounded-xl p-8"
+                className="glass-panel bg-[#1e1e1e] border border-red-800/30 rounded-xl p-5 sm:p-8"
               >
                 <div className="w-16 h-16 mx-auto mb-4 bg-red-600 rounded-full flex items-center justify-center">
                   <feature.icon size={28} />
                 </div>
-                <h3 className="font-semibold">{feature.title}</h3>
-                <p className="text-gray-400 text-sm mt-2">{feature.description}</p>
+                <h3 className="break-words font-semibold">{feature.title}</h3>
+                <p className="break-words text-gray-400 text-sm mt-2">{feature.description}</p>
               </div>
             ))}
           </div>

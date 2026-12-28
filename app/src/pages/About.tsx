@@ -367,7 +367,7 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white flex flex-col">
+    <div className="about-page glass-page min-h-screen bg-[#121212] text-white flex flex-col">
       {/* ✅ Dynamic Meta Tags */}
       {meta && (
         <Helmet>
@@ -408,12 +408,12 @@ const About = () => {
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-24 md:pt-32 pb-20 bg-[#1a1a1a] text-center border-b border-red-800/20">
+      <section className="glass-section pt-24 md:pt-32 pb-20 bg-[#1a1a1a] text-center border-b border-red-800/20">
         <div className="max-w-4xl mx-auto container-padding">
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
+          <h1 className="break-words text-4xl md:text-6xl font-extrabold mb-4">
             About <span className="text-red-500">Mhasla Wheels</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="break-words text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
          {aboutus.map((element)=>{
           console.log(element)
           if (element == "/n") {
@@ -436,10 +436,10 @@ const About = () => {
       </section>
 
       {/* Our Story */}
-      <section className="section-padding bg-[#181818]">
-        <div className="max-w-6xl mx-auto container-padding grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="glass-section section-padding bg-[#181818]">
+        <div className="min-w-0 max-w-6xl mx-auto container-padding grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-white">
+            <h2 className="break-words text-3xl md:text-4xl font-bold text-white">
               Our Story
             </h2>
             {/*
@@ -457,7 +457,7 @@ const About = () => {
               the future of transportation — one ride at a time.
             </p>
               */} 
-              <p className="text-gray-400">
+              <p className="break-words text-gray-400">
                {ourstory.map((element)=>{
           console.log(element)
           if (element == "/n") {
@@ -470,7 +470,7 @@ const About = () => {
           </div>
 
           <div className="flex justify-center">
-            <div className="w-80 h-80 bg-[#1f1f1f] border border-red-800/40 rounded-2xl flex items-center justify-center">
+            <div className="glass-panel w-full max-w-80 aspect-square bg-[#1f1f1f] border border-red-800/40 rounded-2xl flex items-center justify-center">
               <Car size={100} className="text-red-500" />
             </div>
           </div>
@@ -478,9 +478,9 @@ const About = () => {
       </section>
 
       {/* Mission */}
-      <section className="section-padding bg-[#141414] text-center border-y border-red-800/10">
+      <section className="glass-section section-padding bg-[#141414] text-center border-y border-red-800/10">
         <div className="max-w-3xl mx-auto container-padding">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+          <h2 className="break-words text-3xl md:text-4xl font-bold text-white mb-6">
             Our Mission
           </h2>
           
@@ -490,7 +490,7 @@ const About = () => {
             that connect the people of Mhasla while empowering our community.
           </p>
           */}
-          <p className="text-lg text-gray-300">
+          <p className="break-words text-lg text-gray-300">
               {ourmission.map((element)=>{
           console.log(element)
           if (element == "/n") {
@@ -505,24 +505,24 @@ const About = () => {
       </section>
 
       {/* Values */}
-      <section className="section-padding bg-[#181818]">
+      <section className="glass-section section-padding bg-[#181818]">
         <div className="max-w-6xl mx-auto container-padding">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+          <h2 className="break-words text-3xl md:text-4xl font-bold text-center mb-12">
             Our Core Values
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
               <div
                 key={index}
-                className="bg-[#1e1e1e] border border-red-800/30 rounded-xl p-6 text-center"
+                className="glass-panel bg-[#1e1e1e] border border-red-800/30 rounded-xl p-6 text-center"
               >
                 <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center bg-red-600 text-white rounded-full">
                   <value.icon size={24} />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">
+                <h3 className="break-words text-xl font-semibold mb-2">
                   {value.title}
                 </h3>
-                <p className="text-gray-400 text-sm">
+                <p className="break-words text-gray-400 text-sm">
                   {value.description}
                 </p>
               </div>
@@ -532,8 +532,8 @@ const About = () => {
       </section>
 
       {/* Stats */}
-      <section className="section-padding bg-[#121212] pb-24">
-        <div className="max-w-6xl mx-auto container-padding grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <section className="glass-section section-padding bg-[#121212] pb-24">
+        <div className="min-w-0 max-w-6xl mx-auto container-padding grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
             { label: "Happy Customers", value: "10,000+" },
             { label: "Vehicles", value: "50+" },
@@ -542,7 +542,7 @@ const About = () => {
           ].map((stat, i) => (
             <div
               key={i}
-              className="bg-[#1b1b1b] border border-red-800/30 rounded-xl p-6"
+              className="glass-panel bg-[#1b1b1b] border border-red-800/30 rounded-xl p-6"
             >
               <div className="text-3xl font-bold text-red-500 mb-2">
                 {stat.value}

@@ -49,7 +49,7 @@ else{
 }
     }
     return (
-        <div className="bg-[#111] border border-gray-800 rounded-2xl p-6 text-white max-w-2xl mx-auto shadow-xl">
+        <div className="glass-panel glass-dialog relative bg-[#111] border border-gray-800 rounded-2xl p-5 sm:p-6 text-white max-w-2xl mx-auto shadow-xl">
             <button
                 type="button"
                 onClick={onclose}
@@ -58,7 +58,7 @@ else{
                 <X className="h-5 w-5" />
             </button>
 
-            <h2 className="text-2xl font-bold mb-6 border-b border-gray-800 pb-4 text-red-500">
+            <h2 className="break-words text-2xl font-bold mb-6 border-b border-gray-800 pb-4 pr-10 text-red-500">
                 Edit {vehiclename}
             </h2>
 
@@ -69,18 +69,18 @@ else{
                     <Input 
                         value={vehicleid} 
                         readOnly 
-                        className="bg-black border-gray-800 text-gray-500 cursor-not-allowed font-mono"
+                        className="glass-input bg-black border-gray-800 text-gray-500 cursor-not-allowed font-mono"
                     />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Vehicle Name */}
                     <div className="space-y-1.5">
                         <Label className="text-gray-300">Car Name</Label>
                         <Input 
                             value={vehiclename}
                             onChange={(e) => setvehiclename(e.target.value)}
-                            className="bg-[#1a1a1a] border-gray-700 focus:border-red-600"
+                            className="glass-input bg-[#1a1a1a] border-gray-700 focus:border-red-600"
                         />
                     </div>
 
@@ -91,7 +91,7 @@ else{
                             type="number"
                             value={vehiclecapacity}
                             onChange={(e) => setvehiclecapacity(e.target.value)}
-                            className="bg-[#1a1a1a] border-gray-700 focus:border-red-600"
+                            className="glass-input bg-[#1a1a1a] border-gray-700 focus:border-red-600"
                         />
                     </div>
 
@@ -102,7 +102,7 @@ else{
                             type="number"
                             value={modelyear}
                             onChange={(e) => setvehiclemodelyear(e.target.value)}
-                            className="bg-[#1a1a1a] border-gray-700 focus:border-red-600"
+                            className="glass-input bg-[#1a1a1a] border-gray-700 focus:border-red-600"
                         />
                     </div>
 
@@ -113,7 +113,7 @@ else{
                             type="number"
                             value={pricing}
                             onChange={(e) => setpricing(e.target.value)}
-                            className="bg-[#1a1a1a] border-gray-700 focus:border-red-600"
+                            className="glass-input bg-[#1a1a1a] border-gray-700 focus:border-red-600"
                         />
                     </div>
                 </div>
@@ -124,7 +124,7 @@ else{
                     <Textarea 
                         value={safetydescription}
                         onChange={(e) => setvehiclesafetydescription(e.target.value)}
-                        className="bg-[#1a1a1a] border-gray-700 focus:border-red-600 min-h-[100px]"
+                        className="glass-input bg-[#1a1a1a] border-gray-700 focus:border-red-600 min-h-[100px]"
                     />
                 </div>
 

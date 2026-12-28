@@ -14,30 +14,30 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white flex flex-col">
+    <div className="glass-page min-h-screen bg-[#121212] text-white flex flex-col">
       {/* Header */}
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
+      <section className="glass-section pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
         <div className="max-w-3xl mx-auto px-6">
-          <h1 className="text-5xl md:text-6xl font-extrabold mb-4 text-red-500 drop-shadow-[0_0_20px_rgba(255,0,0,0.2)]">
+          <h1 className="break-words text-5xl md:text-6xl font-extrabold mb-4 text-red-500 drop-shadow-[0_0_20px_rgba(255,0,0,0.2)]">
             404
           </h1>
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">
+          <h2 className="break-words text-2xl md:text-3xl font-bold mb-4 text-white">
             Page Not Found
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="break-words text-gray-400 text-lg max-w-2xl mx-auto">
             Oops! The page you're looking for doesn't exist or may have been moved.
           </p>
         </div>
       </section>
 
       {/* Content Card */}
-      <section className="flex-grow py-16 bg-[#141414] border-b border-red-800/10">
+      <section className="glass-section flex-grow py-16 bg-[#141414] border-b border-red-800/10">
         <div className="max-w-lg mx-auto px-6">
-          <div className="bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-8 shadow-[0_0_25px_rgba(255,0,0,0.15)] text-center">
-            <p className="text-gray-400 mb-8">
+          <div className="glass-panel bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-5 sm:p-8 shadow-[0_0_25px_rgba(255,0,0,0.15)] text-center">
+            <p className="break-words text-gray-400 mb-8">
               The page <span className="text-red-500">{location.pathname}</span> was not found.  
               You can return to the homepage or go back to your previous page.
             </p>

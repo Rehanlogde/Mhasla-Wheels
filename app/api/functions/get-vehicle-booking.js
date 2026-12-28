@@ -9,10 +9,10 @@ export default async function getvehicleBookingData(req,res) {
         var tokendecode = jwtDecode(token)
         console.log("Vehicle id : ", tokendecode['vehicleid']) 
 
-        var query = "SELECT id, driverid, drivername, vehiclename, name,phone, pickup_location, drop_location, status from bookings where vehicle_id = $1 AND status != $2 AND (depart_date + depart_time::time) >= CURRENT_TIMESTAMP"
+        var query = "SELECT id, booking_code, driverid, drivername,driverid, fare, email, vehiclename, vehicle_id, name,phone, pickup_location, drop_location, status from bookings where vehicle_id = $1 AND status != $2 AND status != $3 AND (depart_date + depart_time::time) >= CURRENT_TIMESTAMP"
         
 
-        var queryResult = await pool.query(query, [tokendecode['vehicleid'], 'Rejected'])
+        var queryResult = await pool.query(query, [tokendecode['vehicleid'], 'Rejected', 'Finished'])
         console.log("rowcount : ", queryResult.rowCount)
         if (queryResult.rowCount >  0) {
             console.log("Success")
@@ -26,7 +26,7 @@ export default async function getvehicleBookingData(req,res) {
         else{
             return res.status(404).json({
                 ok : false,
-                msg : "Vehicle not found"
+                msg : "Vehicle bookings not found !"
             })
         }
     }

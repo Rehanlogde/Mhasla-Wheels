@@ -28,7 +28,7 @@ export default function Driverbookings() {
         }
     }
 return(
-    <div>
+    <div className="glass-content glass-panel p-5 sm:p-8">
         
         <h1>Bookings....</h1>
 

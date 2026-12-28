@@ -424,8 +424,8 @@ const Contact = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#121212] text-white flex justify-center items-center">
-        <p className="text-gray-400">Loading contact info...</p>
+      <div className="glass-page min-h-screen bg-[#121212] text-white flex justify-center items-center">
+        <p className="break-words text-gray-400">Loading contact info...</p>
       </div>
     );
   }
@@ -462,34 +462,34 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white">
+    <div className="glass-page min-h-screen bg-[#121212] text-white">
       <Header />
 
       {/* Hero */}
-      <section className="pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
+      <section className="glass-section pt-24 md:pt-32 pb-16 bg-[#181818] text-center border-b border-red-800/20">
         <div className="max-w-4xl mx-auto px-6">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
+          <h1 className="break-words text-4xl md:text-5xl font-extrabold mb-4">
             Get in <span className="text-red-500">Touch</span>
           </h1>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+          <p className="break-words text-gray-300 text-lg max-w-2xl mx-auto">
             Reach out for bookings, inquiries, or support — we’re here to help.
           </p>
         </div>
       </section>
 
       {/* Contact Info */}
-      <section className="py-20 bg-[#141414] border-b border-red-800/10">
+      <section className="glass-section py-20 bg-[#141414] border-b border-red-800/10">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+          <div className="min-w-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
             {contactInfo.map((info, index) => (
               <div
                 key={index}
-                className="bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-6 text-center"
+                className="glass-panel bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-6 text-center"
               >
                 <div className="flex justify-center items-center w-14 h-14 mx-auto mb-4 rounded-full bg-red-600 text-white">
                   <info.icon size={24} />
                 </div>
-                <h3 className="text-lg font-semibold mb-2">{info.title}</h3>
+                <h3 className="break-words text-lg font-semibold mb-2">{info.title}</h3>
                 {info.action ? (
                   <a
                     href={info.action}
@@ -500,9 +500,9 @@ const Contact = () => {
                     {info.content}
                   </a>
                 ) : (
-                  <p className="text-red-400">{info.content}</p>
+                  <p className="break-words text-red-400">{info.content}</p>
                 )}
-                <p className="text-sm text-gray-400 mt-2">
+                <p className="break-words text-sm text-gray-400 mt-2">
                   {info.description}
                 </p>
               </div>
@@ -510,14 +510,14 @@ const Contact = () => {
           </div>
 
           {/* Business Hours */}
-          <div className="bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-6 max-w-xl mx-auto">
-            <h3 className="text-xl font-semibold mb-4 flex items-center">
+          <div className="glass-panel bg-[#1f1f1f] border border-red-800/30 rounded-2xl p-6 max-w-xl mx-auto">
+            <h3 className="break-words text-xl font-semibold mb-4 flex items-center">
               <Clock size={22} className="mr-2 text-red-500" />
               Business Hours
             </h3>
             <div className="space-y-3">
               {businessHours.map((b, i) => (
-                <div key={i} className="flex justify-between">
+                <div key={i} className="glass-responsive-row flex justify-between">
                   <span>{b.day}</span>
                   <span className="text-gray-400">{b.hours}</span>
                 </div>
@@ -528,9 +528,9 @@ const Contact = () => {
       </section>
 
       {/* Emergency */}
-      <section className="py-20 bg-[#181818] text-center">
+      <section className="glass-section py-20 bg-[#181818] text-center">
         <div className="max-w-4xl mx-auto px-6">
-          <h2 className="text-3xl font-bold mb-4">
+          <h2 className="break-words text-3xl font-bold mb-4">
             Emergency? <span className="text-red-500">24/7 Available</span>
           </h2>
 

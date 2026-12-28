@@ -70,13 +70,13 @@ toast.error("Error occured at server side ! Failed to delete driver")
     return (
         <div className="space-y-6">
             <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-                <h2 className="text-2xl font-bold text-red-500">Drivers Dashboard</h2>
+                <h2 className="break-words text-2xl font-bold text-red-500">Drivers Dashboard</h2>
             </div>
 
             {loading ? (
                 <p>Loading...</p>
             ) : (
-                <div className="overflow-x-auto bg-[#111] border border-gray-800 rounded-xl shadow-lg">
+                <div className="glass-panel glass-table-scroll overflow-x-auto bg-[#111] border border-gray-800 rounded-xl shadow-lg">
                     <table className="w-full border-collapse text-sm">
                         <thead>
                             <tr className="bg-[#1A1A1A] text-gray-300">

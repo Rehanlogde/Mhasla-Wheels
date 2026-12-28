@@ -65,17 +65,17 @@ export default function Addvehicles() {
         }
     }
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4">
+    <div className="glass-page flex items-center justify-center min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4">
       <form
         onSubmit={async (e) =>{
             e.preventDefault()
             changeadding(true)
           await adddvehicles()
         }}
-        className="bg-card text-card-foreground shadow-card border border-border rounded-2xl p-8 w-full max-w-sm"
+        className="glass-panel bg-card text-card-foreground shadow-card border border-border rounded-2xl p-5 sm:p-8 w-full max-w-sm"
       >
         {/* Title */}
-        <h1 className="text-3xl font-bold mb-6 text-center text-white">
+        <h1 className="break-words text-3xl font-bold mb-6 text-center text-white">
           Add vehicles 🎉
         </h1>
 
@@ -88,7 +88,7 @@ export default function Addvehicles() {
             type="text"
             onChange={(value)=> changevehiclename(value.target.value)}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter vehicle name"
           />
         </div>
@@ -101,7 +101,7 @@ export default function Addvehicles() {
             type="text"
             onChange={(e)  => changevehiclesafety(e.target.value)}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Ex : 6 air bag safety, insurance claimed"
           />
         </div>
@@ -114,7 +114,7 @@ export default function Addvehicles() {
             type="number"
             onChange={(e)  => changecapacity(Number(e.target.value))}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="ex : 4, 5"
           />
         </div>
@@ -127,7 +127,7 @@ export default function Addvehicles() {
             type="number"
             onChange={(e)  => changeyear(Number(e.target.value))}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter year of purchased"
           />
         </div>
@@ -139,7 +139,7 @@ export default function Addvehicles() {
             type="number"
             onChange={(e)  => changeprice(Number(e.target.value))}
             required
-            className="w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
+            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
             placeholder="Enter year of purchased"
           />
           

@@ -39,7 +39,7 @@ if (status!="Rejected") {
         if (result2.rowCount < 1) {
           return res.json({
             ok: false,
-            message: "DB ISSUE"
+            message: "DB ISSUE 1"
           })
         }
 
@@ -51,8 +51,8 @@ if (status!="Rejected") {
         if (result2.rowCount < 1) {
           return res.json({
             ok: false,
-            message: "DB ISSUE"
-          })
+            message: "DB ISSUE 2"
+          }) 
         }
       }
 
@@ -186,6 +186,7 @@ Contact: ${driverContact}`
             else{
               console.log("UPDATION failed")
             }
+
        /*   await sendsmsmessage(
             `Ride Completed 🚗
 Booking: ${bookingid}
@@ -314,7 +315,7 @@ Status:Rejected`
     else {
       return res.json({
         ok: false,
-        message: "DB ISSUE"
+        message: "DB ISSUE 3"
       })
     }
   }

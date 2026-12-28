@@ -43,14 +43,14 @@ const Fleet = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white flex flex-col">
+    <div className="glass-page min-h-screen bg-[#121212] text-white flex flex-col">
 
       {/* Hero Section */}
-      <section className="pt-24 pb-20 bg-[#1a1a1a] text-center relative border-b border-red-800/20">
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
+      <section className="glass-section pt-24 pb-20 bg-[#1a1a1a] text-center relative border-b border-red-800/20">
+        <h1 className="break-words text-4xl md:text-6xl font-extrabold mb-4">
           Our <span className="text-red-500">Fleet</span>
         </h1>
-        <p className="text-gray-300 max-w-2xl mx-auto">
+        <p className="break-words text-gray-300 max-w-2xl mx-auto">
           Choose from our range of well-maintained vehicles.
         </p>
    <Button 
@@ -67,21 +67,19 @@ const Fleet = () => {
       </section>
 
       {/* Vehicles Section */}
-      <section className="py-16 bg-[#181818] flex-1">
+      <section className="glass-section py-16 bg-[#181818] flex-1">
         <div className="max-w-7xl mx-auto px-6">
 
           {loading ? (
-            <p className="text-center text-gray-400">Loading vehicles...</p>
+            <p className="break-words text-center text-gray-400">Loading vehicles...</p>
           ) : vehicles.length === 0 ? (
-            <p className="text-center text-gray-400">No vehicles available.</p>
+            <p className="break-words text-center text-gray-400">No vehicles available.</p>
           ) : (
             <div className="flex flex-wrap justify-center gap-8">
               {vehicles.map((vehicle, index) => (
                 <div
                   key={vehicle.id || index}
-                  className="w-full sm:w-[320px] bg-[#1e1e1e] border border-red-800/30 rounded-xl overflow-hidden
-                             hover:shadow-[0_0_20px_rgba(255,0,0,0.25)]
-                             hover:-translate-y-2 transition-all duration-500"
+                  className="glass-panel w-full sm:w-[320px] bg-[#1e1e1e] border border-red-800/30 rounded-xl overflow-hidden hover:shadow-[0_0_20px_rgba(255,0,0,0.25)] hover:-translate-y-2 transition-all duration-500"
                 >
                   {/* Image */}
                   <div className="h-48 bg-[#2a2a2a] relative">
@@ -99,15 +97,15 @@ const Fleet = () => {
 
                   {/* Info */}
                   <div className="p-6">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-xl font-semibold">{vehicle.vehiclename || "Premium cab"}</h3>
+                    <div className="glass-responsive-row flex items-center justify-between mb-2">
+                      <h3 className="break-words text-xl font-semibold">{vehicle.vehiclename || "Premium cab"}</h3>
                       <div className="flex items-center">
                         <Star size={16} className="text-yellow-400 fill-current" />
                         <span className="text-sm ml-1">4.5</span>
                       </div>
                     </div>
 
-                    <p className="text-gray-400 text-sm mb-4 ">
+                    <p className="break-words text-gray-400 text-sm mb-4 ">
                       {vehicle.vehiclesafety || "none"}
                     </p>
 
@@ -125,7 +123,7 @@ const Fleet = () => {
                         : "Varies"}
                     </div>
                         
-                    <div className="flex items-center justify-between border-t border-red-800/20 pt-4">
+                    <div className="glass-responsive-row flex items-center justify-between border-t border-red-800/20 pt-4">
                       <span className="text-lg font-semibold text-red-400">
                         {vehicle.priceperkm
                           ? `₹${vehicle.priceperkm}/km`
@@ -142,13 +140,13 @@ const Fleet = () => {
       </section>
 
       {/* Fleet Stats */}
-      <section className="py-16 bg-[#141414] border-t border-red-800/10">
+      <section className="glass-section py-16 bg-[#141414] border-t border-red-800/10">
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold mb-12">
+          <h2 className="break-words text-3xl font-bold mb-12">
             Fleet <span className="text-red-500">Statistics</span>
           </h2>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="min-w-0 grid grid-cols-2 md:grid-cols-4 gap-8">
             <div>
               <Car className="mx-auto mb-3 text-red-400" size={28} />
               <div className="text-3xl font-bold">{vehicles.length}</div>

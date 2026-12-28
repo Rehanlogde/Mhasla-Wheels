@@ -155,20 +155,20 @@ window.location.reload()
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4 py-8 text-white">
+    <div className="glass-page min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4 py-8 text-white">
       <div className="mx-auto w-full max-w-6xl space-y-8">
         <div>
-          <h1 className="border-l-4 border-red-600 pl-4 text-3xl font-bold text-white">
+          <h1 className="break-words border-l-4 border-red-600 pl-4 text-3xl font-bold text-white">
             Fares Admin
           </h1>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-gray-800 bg-[#111] p-6 shadow-lg"
+          className="glass-panel rounded-2xl border border-gray-800 bg-[#111] p-6 shadow-lg"
         >
           <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-center">
-            <h2  className="text-xl font-bold text-white" onClick={async()=>{
+            <h2  className="break-words text-xl font-bold text-white" onClick={async()=>{
               
             }}>
 
@@ -186,7 +186,7 @@ window.location.reload()
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+          <div className="min-w-0 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
             <div>
               <label className="mb-1 block text-sm font-medium text-gray-300">
                 Pickup
@@ -196,7 +196,7 @@ window.location.reload()
                 value={fareForm.source}
                 onChange={(event) => handleChange("source", event.target.value)}
                 required
-                className="w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
+                className="glass-input w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
                 placeholder="Pickup"
               />
             </div>
@@ -210,7 +210,7 @@ window.location.reload()
                 value={fareForm.destination}
                 onChange={(event) => handleChange("destination", event.target.value)}
                 required
-                className="w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
+                className="glass-input w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
                 placeholder="Drop"
               />
             </div>
@@ -225,7 +225,7 @@ window.location.reload()
                 value={fareForm.capacity}
                 onChange={(event) => handleChange("capacity", event.target.value)}
                 required
-                className="w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
+                className="glass-input w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
                 placeholder="Seats"
               />
             </div>
@@ -240,7 +240,7 @@ window.location.reload()
                 value={fareForm.one_way_rate}
                 onChange={(event) => handleChange("one_way_rate", event.target.value)}
                 required
-                className="w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
+                className="glass-input w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
                 placeholder="Rate"
               />
             </div>
@@ -255,7 +255,7 @@ window.location.reload()
                 value={fareForm.perseatrate}
                 onChange={(event) => handleChange("perseatrate", event.target.value)}
                 required
-                className="w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
+                className="glass-input w-full rounded-md border border-gray-600 bg-[#0B0B0B] px-4 py-2 text-white outline-none transition focus:ring-2 focus:ring-red-600"
                 placeholder="Rate"
               />
             </div>
@@ -283,9 +283,9 @@ console.log("Pending to integrate update")
         </form>
 
         <div className="space-y-3">
-          <h2 className="text-xl font-bold text-white">Existing Fares</h2>
+          <h2 className="break-words text-xl font-bold text-white">Existing Fares</h2>
 
-          <div className="overflow-x-auto rounded-xl border border-gray-800 bg-[#111] shadow-lg">
+          <div className="glass-panel glass-table-scroll overflow-x-auto rounded-xl border border-gray-800 bg-[#111] shadow-lg">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-[#1A1A1A] text-gray-300">

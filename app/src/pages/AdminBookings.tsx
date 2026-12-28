@@ -44,7 +44,7 @@ export default function AdminBookings() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Booking | null>(null);
-  const [driverdata, setdriverdata] = useState([])
+  const [driverdata, setdriverdata] = useState<{ id: string; name: string }[]>([]);
     const [reload, setreload]=useState(0)
   const perPage = 10;
   var bookingstateupdate = "select action"
@@ -58,17 +58,26 @@ export default function AdminBookings() {
     applyFilters();
   }, [bookings, search, statusFilter]);
 
-  const driversdata =  async () => {
-    const resultt = await fetch("/api/functions/get_drivers_data_at_admin_booking_side")
-    const finalresult = await resultt.json()
-    
-    if (finalresult.ok) {
-      setdriverdata(finalresult['driversdata'])
+  useEffect(() => {
+    if (!changingDriverFor) return;
+
+    async function getDrivers() {
+      try {
+        const response = await fetch("/api/functions/getdriversdetailforbookingmodule");
+        const data = await response.json();
+
+        if (response.ok && data.ok && Array.isArray(data.driversnameandid)) {
+          setdriverdata(data.driversnameandid);
+        } else {
+          toast.error(data.message || "Failed to fetch drivers");
+        }
+      } catch {
+        toast.error("Failed to fetch drivers");
+      }
     }
-    else{
-      toast.error(finalresult['message'])
-    }
-  }
+
+    void getDrivers();
+  }, [changingDriverFor]);
 
     const updatestatusofbooking = async (bookingid, pickup, destination, vehiclename, emailid, driverid, fare)=>{
       console.log("starting the updation of booking")
@@ -191,19 +200,19 @@ export default function AdminBookings() {
     <div className="space-y-6">
       {/* Page Header */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-        <h2 className="text-2xl font-bold text-red-500">Bookings Dashboard</h2>
+        <h2 className="break-words text-2xl font-bold text-red-500">Bookings Dashboard</h2>
         <div className="flex flex-col md:flex-row gap-3 w-full md:w-auto">
           <input
             type="text"
             placeholder="Search by name or code"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white placeholder-gray-400"
+            className="glass-input p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white placeholder-gray-400"
           />
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
+            className="glass-input p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white"
           >
             <option value="all">All Status</option>
             <option value="pending">Pending</option>
@@ -219,7 +228,7 @@ export default function AdminBookings() {
         </div>
       </div>
 
-    <div className="grid grid-cols-2 md:grid-cols-7 gap-4 mb-6">
+    <div className="min-w-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 mb-6">
   {[
     { label: "Total", count: bookings.length, color: "text-white" },
     { label: "Pending", count: bookings.filter((b) => b.status === "pending").length, color: "text-yellow-400" },
@@ -236,9 +245,9 @@ export default function AdminBookings() {
 }  ].map((stat) => (
     <div
       key={stat.label}
-      className="bg-[#1A1A1A] border border-gray-800 rounded-xl shadow-md p-4 text-center"
+      className="glass-panel bg-[#1A1A1A] border border-gray-800 rounded-xl shadow-md p-4 text-center"
     >
-      <p className="text-gray-400 text-sm">{stat.label}</p>
+      <p className="break-words text-gray-400 text-sm">{stat.label}</p>
       <p className={`text-2xl font-bold ${stat.color}`}>{stat.count}</p>
     </div>
   ))}
@@ -255,7 +264,7 @@ export default function AdminBookings() {
       {loading ? (
         <p>Loading...</p>
       ) : (
-        <div className="overflow-x-auto bg-[#111] border border-gray-800 rounded-xl shadow-lg">
+        <div className="glass-panel glass-table-scroll overflow-x-auto bg-[#111] border border-gray-800 rounded-xl shadow-lg">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="bg-[#1A1A1A] text-gray-300">
@@ -387,7 +396,7 @@ export default function AdminBookings() {
               }
               { b.status!= "rejected" && b.status != "pending" &&
                 <div>
-                    <select name="" id="" className="p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white text-sm" onChange={ (e)=>{
+                    <select name="" id="" className="glass-input p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white text-sm" onChange={ (e)=>{
                       console.log(e.target.value)
                       console.log(b.vehicle_id)
                       bookingstateupdate = e.target.value
@@ -412,7 +421,7 @@ export default function AdminBookings() {
           </table>
 
           {/* Pagination */}
-          <div className="flex justify-between items-center p-3 bg-[#1A1A1A] border-t border-gray-800 text-gray-400">
+          <div className="glass-responsive-row flex justify-between items-center p-3 bg-[#1A1A1A] border-t border-gray-800 text-gray-400">
             <span className="text-sm">
               Page {page} of {totalPages || 1}
             </span>
@@ -440,9 +449,9 @@ export default function AdminBookings() {
 
       {/* Modal */}
       {selected && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-          <div className="bg-[#111] border border-gray-800 rounded-xl shadow-xl p-6 max-w-lg w-full text-gray-200">
-            <h2 className="text-xl font-bold mb-4 text-red-500">
+        <div className="glass-overlay fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+          <div className="glass-panel glass-dialog bg-[#111] border border-gray-800 rounded-xl shadow-xl p-6 max-w-lg w-full text-gray-200">
+            <h2 className="break-words text-xl font-bold mb-4 text-red-500">
               Booking Details
             </h2>
             <div className="space-y-2 text-sm text-gray-300">
@@ -544,6 +553,7 @@ export default function AdminBookings() {
       {changingDriverFor && (
   <ChangeDriverForm
     booking={changingDriverFor}
+    driverOptions={driverdata}
     onClose={() => setChangingDriverFor(null)}
     onDriverChanged={fetchBookings}
   />

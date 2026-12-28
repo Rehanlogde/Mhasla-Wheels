@@ -12,6 +12,8 @@ import {
 
 const navItems = [
     { label: "Bookings", path: "/admin/bookings" },
+    { label: "Create Booking", path: "/admin/createbooking" },
+    { label: "Net Profit", path: "/admin/net-profit" },
     { label: "Fleet", path: "/admin/fleet" },
     { label: "Metadata", path: "/admin/metadata" },
     { label: "Settings", path: "/admin/settings" },
@@ -45,8 +47,8 @@ export default function AdminLayout() {
     };
 
    return (
-        <div className="min-h-screen bg-[#0A0A0A] text-white">
-            <header className="sticky top-0 bg-[#111] border-b border-gray-800 shadow-lg p-4 flex items-center justify-between z-50">
+        <div className="glass-page min-h-screen bg-[#0A0A0A] text-white">
+            <header className="glass-header sticky top-0 bg-[#111] border-b border-gray-800 shadow-lg p-4 flex items-center justify-between z-50">
                 <div className="flex items-center gap-4">
                     <Sheet open={open} onOpenChange={setOpen}>
                         <SheetTrigger asChild>
@@ -56,7 +58,7 @@ export default function AdminLayout() {
                         </SheetTrigger>
                         
                         {/* 🟢 Added flex and flex-col to the Content to manage space */}
-                        <SheetContent side="left" className="bg-[#111] border-r border-gray-800 text-white w-[300px] flex flex-col p-0">
+                        <SheetContent side="left" className="glass-panel border-r border-gray-800 text-white w-[min(300px,90vw)] flex flex-col p-0">
                             
                             <SheetHeader className="p-6 text-left border-b border-gray-800">
                                 <SheetTitle className="text-red-500 text-2xl font-bold">Menu</SheetTitle>
@@ -98,7 +100,7 @@ export default function AdminLayout() {
                         </SheetContent>
                     </Sheet>
                     
-                    <h1 className="text-xl font-bold text-red-500 tracking-tight">Admin Panel</h1>
+                    <h1 className="break-words text-xl font-bold text-red-500 tracking-tight">Admin Panel</h1>
                 </div>
 
                 <div className="hidden md:block">
@@ -106,7 +108,7 @@ export default function AdminLayout() {
                 </div>
             </header>
 
-            <main className="p-6 max-w-7xl mx-auto">
+            <main className="glass-dashboard-content">
                 <Outlet />
             </main>
         </div>

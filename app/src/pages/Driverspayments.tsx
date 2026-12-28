@@ -29,7 +29,7 @@ export default function Driverpayments()
     }
 
     return (
-        <div>
+        <div className="glass-content glass-panel p-5 sm:p-8">
             <h1>showing payments...</h1>
         </div>
     )
