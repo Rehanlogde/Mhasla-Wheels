@@ -81,6 +81,10 @@ import getvehicleBookingDataWithoutNetProfit from "./functions/get-vehicle-booki
 import getVehicleBookingDataWithoutNetProfit from "./functions/get-pending-netcalc-booking-data.js";
 import profitCalculation from "./functions/net-profit-calc.js";
 import getMatchingCustomers from "./functions/get-matching-customers.js";
+import getDiscounts from "./functions/get_available_discounts.js";
+import enrollInDiscount from "./functions/enroll_discount.js";
+import createDiscount from "./functions/create_discounts.js";
+import getDiscountsCustomer from "./functions/get-discounts-for-user.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -211,6 +215,10 @@ app.put("/api/functions/updatemetadata", addmetadata)
 app.get("/api/functions/getmetadata/:name", Getmetadata)
 app.get("/api/functions/getsuperuserdataforadmin", wrap(Superuserdata))
 app.all("/api/functions/deletesuperuser", wrap(Deletesuperuser))
+app.get("/api/functions/get-discounts", getDiscounts)
+app.post("/api/functions/enroll-in-discount", enrollInDiscount)
+app.post("/api/functions/create-discount", createDiscount)
+app.get("/api/functions/get-discounts-customer", getDiscountsCustomer)
 // File upload endpoint with multer (Express-style, not wrapped)
 const upload = multer({ storage: multer.memoryStorage() });
 app.post("/api/functions/add-vehicles", upload.single("imagedata"), addvehicles.default);

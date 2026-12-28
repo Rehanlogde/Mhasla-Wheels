@@ -13,6 +13,7 @@ import {
 const navItems = [
     { label: "Bookings", path: "/admin/bookings" },
     { label: "Create Booking", path: "/admin/createbooking" },
+    { label: "Create Discount", path: "/admin/create-discount" },
     { label: "Net Profit", path: "/admin/net-profit" },
     { label: "Fleet", path: "/admin/fleet" },
     { label: "Metadata", path: "/admin/metadata" },

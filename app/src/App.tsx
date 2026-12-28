@@ -53,6 +53,7 @@ import Superuserlayout from "./layouts/Superuserlayout";
 import Superuser_booking from "./pages/Superuser_booking";
 import Superuser_payment from "./pages/Superuser_payments";
 import Mailform from "./pages/Mailform";
+import CreateDiscount from "./pages/CreateDiscount";
 import LoyaltyProgram from "./pages/Loyalty_program";
 import UserrInformation from "./pages/UsersInfoFetching";
 import VehicleLogin from "./pages/vehiclelogin";
@@ -130,6 +131,7 @@ const App = () => {
                 <Route path = "addsuperuser" element = {<Addsuperuser_element />} />
               <Route path="addvehicle" element = {<Addvehicles />} />
                 <Route path="mailsomeone" element = {<Mailform />}/>
+                <Route path="create-discount" element={<CreateDiscount />} />
               </Route>
 
 <Route path="/driver/login" element={<Driverlogin />} />

@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LoadingScreen from "@/components/LoadingScreen";
+import DiscountModal, { type Discount } from "@/components/DiscountModal";
 import { toast } from "sonner";
 
 interface Vehicle {
@@ -34,11 +35,61 @@ const Index = () => {
   const [fleet, setFleet] = useState<Vehicle[]>([]);
   const [loadingFleet, setLoadingFleet] = useState(true);
   const [contactnumber, setcontactnumber] = useState(0);
-
+  const [showmodal, setshowmodal] = useState(false)
+  const [currentDiscountItem, setcurrentdiscountitem] = useState<Discount[]>([])
   useEffect(() => {
     getcontactnumber();
     fetchFleet();
+    checkDiscounts()
   }, []);
+
+  const checkDiscounts =async ()=>{
+    var token = localStorage.getItem("CUSTOMER_TOKEN")
+    
+    var response =  await fetch("/api/functions/get-discounts", {
+      headers : {
+        'Authorization' : token
+      },
+      method : "GET"
+    })
+
+    var finalresponse = await response.json()
+    if (response.status ==200) {
+       console.log("Hurrayy! found the discounts")
+       console.log(finalresponse['discounts'])
+        setcurrentdiscountitem(finalresponse['discounts'])
+        setshowmodal(finalresponse['discounts'].length > 0)
+      }
+
+  }
+
+  const claimDiscount = async()=>{
+var token = localStorage.getItem("CUSTOMER_TOKEN")
+    
+      var response = await fetch("/api/functions/enroll-in-discount",{
+        headers : {
+          'Content-Type' : 'application/json'
+          ,
+          'Authorization' : token
+        },
+        method : "POST",
+        body  :JSON.stringify({
+          discount_id : currentDiscountItem[0]['discount_id']
+        })
+      })
+      if (response.status ==200) {
+          toast.success("Your discount is claimed 🎉, Check your profile")
+      }
+      else {
+        toast.error("Try again")
+      }
+      await new Promise(resolve => setTimeout(resolve, 1500))
+      showNextDiscount()
+      }
+  const showNextDiscount = () => {
+    if (currentDiscountItem.length <= 1) setshowmodal(false);
+    setcurrentdiscountitem(discounts => discounts.slice(1));
+  };
 
   const fetchFleet = async () => {
     try {
@@ -131,6 +182,14 @@ const Index = () => {
   return (
     <div className="glass-page min-h-screen bg-[#121212] text-white">
       <Header />
+      {showmodal && currentDiscountItem[0] && (
+        <DiscountModal
+          discount={currentDiscountItem[0]}
+          onClaimButton={claimDiscount}
+          onRejectButton={showNextDiscount}
+          onClose={() => setshowmodal(false)}
+        />
+      )}
 
       <section className="glass-section relative min-h-[80vh] md:min-h-screen flex flex-col justify-center items-center text-center bg-[#181818] pt-20 pb-10 md:pt-32 md:pb-16 px-4 border-b border-red-800/20">
         <img
