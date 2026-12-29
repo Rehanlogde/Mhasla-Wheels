@@ -1,6 +1,6 @@
 import { pool } from "../db.js"
 
-export default async function PlacenamesGet(req,res) {
+export default async function placeNamesGet(req,res) {
     var dbquery = "select * from fares"
 
     const result = await pool.query(dbquery)
@@ -8,8 +8,8 @@ export default async function PlacenamesGet(req,res) {
     if (result.rowCount >0) {
         console.log("THIS IS PRINTING ROWS")
         console.log(result.rows)
-var finaldata = []
-console.log("PLACES")
+        var finaldata = []
+    console.log("PLACES")
         for (var element of result.rows) {
             var tobecontinue =0;
             console.log("printing element")

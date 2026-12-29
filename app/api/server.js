@@ -68,7 +68,7 @@ import * as getCredits from "./functions/get-credits.js";
 import * as appLogin from "./Application/login.js";
 import * as getVehiclesforapp from "./Application/fleet-data-get.js";
 import  * as Getvehiclebyid from "./Application/get-vehicles-by-id.js";
-import * as PlacenamesGet from "./Application/get-place-names.js";
+import placeNamesGet, * as PlacenamesGet from "./Application/get-place-names.js";
 import * as Driverget from "./Application/Driver-get.js";
 import { CreateFare, DeleteFares, GetFares, UpdateFare } from "./functions/CRUD_for_fares.js";
 import * as getCreditsapp from "./Application/get-credits.js";
@@ -218,6 +218,7 @@ app.all("/api/functions/deletesuperuser", wrap(Deletesuperuser))
 app.get("/api/functions/get-discounts", getDiscounts)
 app.post("/api/functions/enroll-in-discount", enrollInDiscount)
 app.post("/api/functions/create-discount", createDiscount)
+app.get("/api/functions/getuserdiscounts", getDiscountsCustomer)
 app.get("/api/functions/get-discounts-customer", getDiscountsCustomer)
 // File upload endpoint with multer (Express-style, not wrapped)
 const upload = multer({ storage: multer.memoryStorage() });
@@ -242,7 +243,7 @@ app.get("/api/health", (_, res) => {
 app.post("/app/api/login", wrap(appLogin))
 app.get("/app/api/fetch-vehicles", wrap(getVehiclesforapp))
 app.post("/app/api/get-vehicle-data", wrap(Getvehiclebyid))
-app.get("/app/api/get-places-names", wrap(PlacenamesGet))
+app.get("/app/api/get-places-names", placeNamesGet)
 app.get("/app/api/fare-calculation", wrap(Appfarecalculation))
 app.get("/app/api/get-drivers", wrap(Driverget))
 app.post("/app/api/create-booking", wrap(createbookingapp))

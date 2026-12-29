@@ -1,3 +1,4 @@
+import BookingDiscountModal, { type BookingDiscount } from "./BookingDiscountModal";
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Car } from "lucide-react";
@@ -35,7 +36,37 @@ export default function BookingForm() {
   const [totalCredits , setCredits] = useState(0)
 const hasFetchedVehicleName = useRef(false);
 const [iscreditused, setiscreditused] = useState(false)
+const [isdiscountused, setdiscountused] = useState(false)
+  const [discountpercent, setrateofdiscount] = useState(0)
+  const [discountlist, setdiscountlist] = useState<BookingDiscount[]>([]);
 
+  useEffect(() => {
+    const token = customer?.id && localStorage.getItem("CUSTOMER_TOKEN");
+    if (!token) return;
+
+    let ignore = false;
+
+    async function fetchDiscounts() {
+      try {
+        const response = await fetch("/api/functions/getuserdiscounts", {
+          headers: { Authorization: token },
+        });
+        if (ignore || response.status === 404) return;
+        if (!response.ok) throw new Error("Could not load discounts.");
+
+        const data = await response.json();
+        if (!ignore && Array.isArray(data.discountData)) {
+          setdiscountlist(data.discountData);
+        }
+      } catch {
+        if (!ignore) toast.error("Could not load discounts.");
+      }
+    }
+
+    setdiscountlist([]);
+    void fetchDiscounts();
+    return () => { ignore = true; };
+  }, [customer?.id]);
 
 const fetchTotalCredits = async () => {
       const result = await fetch("/api/functions/getusercredits",{
@@ -100,21 +131,7 @@ const fetchTotalCredits = async () => {
   const [fare, setrate] = useState(0)
   const [placenames, setplacenames]= useState([])
   const [couponcode, setcouponcode] =useState("")
-  const  locationOptions= [ 
-"Mhasla",
-"Shrivardhan",
-"Borli",
-"Mumbai",
-"Mangaon",
-"Pune",
-"Indapur",
-"Mahad",
-"Chiplun",
-"Divegar",
-"Goregaon (Lonere)",
-"Kharsai",
-"Warwatna"
-  ];
+const [discountid, setdiscountid] = useState(null)
   const farecalculation = async () => {
     var seatssharing = false
     if (formData.journey_type === "shared") {
@@ -504,7 +521,20 @@ useEffect(() => {
     } finally {
       setLoading(false);
     }
-  };
+  };  
+  const assignDiscountId = async (discountid) => {
+      setdiscountid(discountid)
+    
+  }
+      const applyDiscountOnFare = async (discountpercent, discountid) => {
+        const  finaldiscountpercent = discountpercent/100    
+        
+        setrate(fare*finaldiscountpercent)
+        setdiscountused(true)
+        setrateofdiscount(finaldiscountpercent)
+        assignDiscountId(discountid)
+      }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -532,7 +562,10 @@ useEffect(() => {
         fare : fare,
          couponcode,
          iscreditused,
-         totalCredits
+         totalCredits,
+         isdiscountused,
+         discountid,
+         discountpercent
       };
 
 
@@ -859,6 +892,15 @@ setiscreditused(true)
           <p className="break-words text-center text-sm mt-2 text-red-500">{errormsg}</p>
         )}
       </div>
+      {customer && discountlist.length > 0  && fare!= 0 && !iscreditused&&  (
+        <BookingDiscountModal
+          discounts={discountlist}
+          onSelect={(_discount) => {
+            applyDiscountOnFare(_discount.percent_of_discount, _discount.discount_id)
+            setdiscountlist([])
+          }}
+        />
+      )}
       <div className="flex flex-col sm:flex-row gap-3 sm:justify-between">
         <Button
           type="submit"

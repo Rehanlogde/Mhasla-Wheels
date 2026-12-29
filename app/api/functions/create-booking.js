@@ -36,7 +36,10 @@ export async function handler(event) {
       address,
       members, driver_id, fare,couponcode,
       iscreditused,
-      totalCredits
+      totalCredits,
+      isdiscountused,
+      discountpercent,
+      discountid
       
     } = payload;
 
@@ -106,10 +109,10 @@ export async function handler(event) {
         id, booking_code, customer_id, name, phone, email, pickup_location,
         drop_location, journey_type, custom_journey_details, custom_rate,
         custom_unit, depart_date, depart_time, return_date, return_time,
-        vehicle_id, coupon_code, status, ride_date, created_at, vehiclename, members, driverid, fare, address, drivername, isCreditsUsed, is_net_profit_calculated
+        vehicle_id, coupon_code, status, ride_date, created_at, vehiclename, members, driverid, fare, address, drivername, isCreditsUsed, is_net_profit_calculated, is_discount_used, rate_of_discount_used
       )
       VALUES (
-        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,'pending',$19,NOW(),$20, $21, $22, $23, $24, $25,$26, $27
+        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,'pending',$19,NOW(),$20, $21, $22, $23, $24, $25,$26, $27, $28, $29
       )
       RETURNING *;
     `;
@@ -136,7 +139,9 @@ export async function handler(event) {
       ride_date,
       vehiclename,
       members, driver_id, fare, address, drivername,
-      iscreditused, false
+      iscreditused, false,
+      isdiscountused,discountpercent,
+
     ];
 
     const { rows } = await pool.query(query, values);
@@ -222,7 +227,17 @@ export async function handler(event) {
       console.log(couponcode)
       console.log("Coupon code received is null")
     }    
-    return {
+
+    var query2 = "DELETE FROM customer_discounts WHERE customer_id = $1 AND discount_id = $2"
+    var result = await pool.query(query2, [customer_id, discountid])
+    console.log("Query result")
+    console.log(result.rowCount)
+    console.log(customer_id)
+    console.log(discountid)
+    if (result.rowCount > 0) {
+      console.log("Deletion successful !")
+    }
+      return {
       statusCode: 200,
       body: JSON.stringify({
         message: "Booking submitted successfully!",

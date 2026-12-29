@@ -43,14 +43,19 @@ else{
 }
   }
   async function getVehicles() {
-    const result = await fetch("/api/functions/get-vehicles");
-    const finalresult = await result.json()
+    try {
+      const response = await fetch("/api/functions/get-vehicles");
+      const data = await response.json();
 
-    console.log(finalresult)
+      if (!response.ok || !data?.ok || !Array.isArray(data.vehiclesdata)) {
+        toast.error(data?.message || "Could not load the fleet.");
+        return;
+      }
 
-    setvehiclesdata(finalresult['vehiclesdata'])
-
-    console.log("This is assigned data : ", vehiclesdata)
+      setvehiclesdata(data.vehiclesdata);
+    } catch {
+      toast.error("Could not load the fleet.");
+    }
   }
   return (
     <div className="max-w-5xl mx-auto p-4 space-y-6">

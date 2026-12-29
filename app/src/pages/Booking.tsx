@@ -12,33 +12,16 @@ const Fleet = ({isadmin = false, issuperuser = false}) => {
   const [loading, setLoading] = useState(true);
   const [liveUpdating, setLiveUpdating] = useState(false);
 
-  const gettoken =  () => {
-    if(isadmin)
-    {
-      const token = localStorage.getItem("ADMIN_TOKEN")
-    if (token == null) {
-    window.location.href = "/admin/login";
-      return false;
-     }
-    else{    
-      return true
-    }
-  }
-  else if(issuperuser)
-  {
-    const token = localStorage.getItem("Superuser_token")
-    if (token == null) {
-    window.location.href = "/superuser/login";
-      return false;
-     }
-    else{    
-      return true
-    }
-  }
-  else{
-    return false;
-  }
-  }
+  const loginPath = isadmin && !localStorage.getItem("ADMIN_TOKEN")
+    ? "/admin/login"
+    : issuperuser && !localStorage.getItem("Superuser_token")
+      ? "/superuser/login"
+      : null;
+
+  useEffect(() => {
+    if (loginPath) navigate(loginPath, { replace: true });
+  }, [loginPath, navigate]);
+
   const fetchVehicles = async () => {
     try {
       setLoading(true);
@@ -60,6 +43,8 @@ const Fleet = ({isadmin = false, issuperuser = false}) => {
   useEffect(() => {
     fetchVehicles();
   }, []);
+
+  if (loginPath) return null;
 
   return (
     <div className="glass-page min-h-screen bg-[#121212] text-white flex flex-col">
@@ -179,19 +164,12 @@ const Fleet = ({isadmin = false, issuperuser = false}) => {
 
       <Footer />
 
-     {
-  gettoken() ? (
-    <BookingModal
-      isOpen={isBookingModalOpen}
-      onClose={() => setIsBookingModalOpen(false)}
-    />
-  ) : (
-    (() => {
-      window.location.href = "/login";
-      return null;
-    })()
-  )
-}
+      {!isadmin && !issuperuser && (
+        <BookingModal
+          isOpen={isBookingModalOpen}
+          onClose={() => setIsBookingModalOpen(false)}
+        />
+      )}
     </div>
   );
 };
