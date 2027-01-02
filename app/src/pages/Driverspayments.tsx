@@ -1,3 +1,4 @@
+import { driverFetch } from "@/lib/adminFetch";
 import { useState } from 'react';
 import {toast} from 'sonner';
 export default function Driverpayments() 
@@ -6,7 +7,7 @@ export default function Driverpayments()
     const [paymentsdata, changepdata] = useState([])
     
     const checkpayments = async ()=>{
-        const res = await fetch("/api/functions/driver-payments", {
+        const res = await driverFetch("/api/functions/driver-payments", {
             headers :{
                 'Content-Type' : 'application/json'
             },

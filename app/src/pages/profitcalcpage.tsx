@@ -1,8 +1,8 @@
+import { adminFetch } from "@/lib/adminFetch";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import ProfitInputsModal, { type ProfitInputs } from "./ProfitInputsModal";
-
-const SELF_DRIVER_ID = "45084642-739d-4d36-8aaa-34cf79d0987e";
+import { SELF_DRIVER_ID } from "@/data/shared_data";
 
 export interface ProfitBooking {
   id: string;
@@ -12,6 +12,7 @@ export interface ProfitBooking {
   name: string;
   fare: string | number;
   iscreditsused?: boolean | null;
+  is_discount_used : boolean;
   driverid?: string | null;
   driver_id?: string | null;
   [field: string]: unknown;
@@ -37,7 +38,7 @@ export default function ProfitCalcPage({
 
     async function getBookingData() {
       try {
-        const response = await fetch("/api/functions/get-bookings-without-net-profit-calc", {
+        const response = await adminFetch("/api/functions/get-bookings-without-net-profit-calc", {
           signal: controller.signal,
         });
         const data = await response.json();
@@ -98,6 +99,7 @@ export default function ProfitCalcPage({
                     route={route}
                     fare={fare}
                     iscreditsused={booking.iscreditsused}
+                    isdiscountused = {booking.is_discount_used}
                     self={(booking.driver_id ?? booking.driverid) === SELF_DRIVER_ID}
                     onSubmit={
                       onCalculateProfit
@@ -117,7 +119,7 @@ export default function ProfitCalcPage({
 
 async function calculateProfit(bookingid: string, inputs: ProfitInputs) {
   try {
-    const response = await fetch("/api/functions/netprofitcalculation", {
+    const response = await adminFetch("/api/functions/netprofitcalculation", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...inputs, bookingid }),

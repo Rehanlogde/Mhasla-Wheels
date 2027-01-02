@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 import { useScroll } from "framer-motion";
 import { Edit, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react"
@@ -20,7 +21,7 @@ export default function AdminFleet() {
 
     if(confirm(`Do you actually wanted to delete the vehicle with id ${vehicleid}` ))
     {
-    const result =  await fetch("/api/functions/deleteFleetVehicle", {headers : {
+    const result =  await adminFetch("/api/functions/deleteFleetVehicle", {headers : {
       'Content-type' : 'application/json'
     },
     method : "post",
@@ -44,7 +45,7 @@ else{
   }
   async function getVehicles() {
     try {
-      const response = await fetch("/api/functions/get-vehicles");
+      const response = await adminFetch("/api/functions/get-vehicles");
       const data = await response.json();
 
       if (!response.ok || !data?.ok || !Array.isArray(data.vehiclesdata)) {

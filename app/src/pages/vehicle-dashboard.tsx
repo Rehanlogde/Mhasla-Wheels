@@ -52,12 +52,12 @@ body : JSON.stringify({
       if (!res.ok || !json.ok) {
         throw new Error(json.message || "Failed to update booking status");
       }
-      await getVehicleBookingInfo();
       toast.success("Booking status updated");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to update booking status");
     } finally {
       setloading(false);
+      getVehicleBookingInfo()
     }
   }
 async function getVehicleBookingInfo() {
@@ -127,8 +127,8 @@ assignVehicleId()
         </div>
       </header>
         {(bookingData.length !=0) ?  
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-        <h1 className="break-words mb-6 text-2xl font-bold sm:text-3xl">
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <h1 className="break-words mb-6 text-2xl font-bold sm:text-3xl text-center">
           Upcoming Bookings
         </h1>
 
@@ -137,12 +137,12 @@ assignVehicleId()
             
             <li
               key= {Item.id}
-              className="glass-panel glass-responsive-row glass-booking-row flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6"
+              className="glass-panel glass-responsive-row glass-booking-row flex w-full items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6"
             >
                 
               
               <div className="min-w-0 break-words"><h2 className="break-words text-lg font-semibold">
-    {Item.pickup_location} - {Item.drop_location} ({Item.id} ){Item.status}
+    {Item.pickup_location} - {Item.drop_location} 
   </h2>
                 <p className="break-words mt-1 text-sm text-gray-400">
                    {Item['name']} | {Item['drivername'] || "Driver not assigned"} 
@@ -157,7 +157,7 @@ assignVehicleId()
                 type="button"
                 disabled={loading}
                 onClick={async () => {
-                  await updateBooking(Item.booking_code, "Started", Item.pickup_location,Item.drop_location,
+                  await updateBooking(Item.booking_code, "started", Item.pickup_location,Item.drop_location,
             Item.fare,
             Item.vehiclename,
             Item.driverid,
@@ -172,7 +172,8 @@ assignVehicleId()
                 type="button"
                 disabled={loading}
                   onClick={async () => {
-                  await updateBooking(Item.booking_code, "Finished", Item.pickup_location,Item.drop_location,
+                    alert(`Fare to collect : ${Item.fare} `)
+                  await updateBooking(Item.booking_code, "finished", Item.pickup_location,Item.drop_location,
             Item.fare,
             Item.vehiclename,
             Item.driverid,

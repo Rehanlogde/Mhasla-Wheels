@@ -1,3 +1,4 @@
+import { useAdminAwareFetch } from "@/lib/adminFetch";
 // // src/components/Footer.tsx
 // import { useEffect, useState } from "react";
 // import { Link } from "react-router-dom";
@@ -254,6 +255,7 @@ interface Settings {
 }
 
 const Footer = () => {
+  const request = useAdminAwareFetch();
   const [settings, setSettings] = useState<Settings>({});
   const [loading, setLoading] = useState(true);
   const [contactnumber, setcontactnumber] = useState("");
@@ -269,7 +271,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const getcontactnumber = async () => {
-    const response = await fetch("/api/functions/getmetadata/phone_number", {
+    const response = await request("/api/functions/getmetadata/phone_number", {
       headers: {
         "content-type": "application/json",
       },
@@ -285,7 +287,7 @@ const Footer = () => {
   };
 
   const getemail = async () => {
-    const response = await fetch("/api/functions/getmetadata/emailid", {
+    const response = await request("/api/functions/getmetadata/emailid", {
       headers: {
         "content-type": "application/json",
       },
@@ -303,7 +305,7 @@ const Footer = () => {
   useEffect(() => {
     const fetchSettings = async () => {
       try {
-        const res = await fetch("/api/functions/get-settings");
+        const res = await request("/api/functions/get-settings");
 
         if (!res.ok) throw new Error("Failed to fetch settings");
 

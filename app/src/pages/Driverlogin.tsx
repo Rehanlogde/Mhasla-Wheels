@@ -29,7 +29,7 @@ export default function Driverlogin() {
       }
 
       // ✅ Save token
-      localStorage.setItem("Driver_token", json.token);
+      localStorage.setItem("DRIVER_TOKEN", json.token);
       window.location.href = "/driver";
     } catch (err: any) {
       console.log("sending error")

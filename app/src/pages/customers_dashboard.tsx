@@ -1,3 +1,4 @@
+import { customerFetch } from "@/lib/adminFetch";
 // src/layouts/AdminLayout.tsx
 import { useEffect } from "react";
 import { Outlet, useNavigate, useLocation, Link } from "react-router-dom";
@@ -20,7 +21,7 @@ export default function AdminLayout() {
         }
     }, [navigate]);
     const getbookingsdata= async () => {
-        const result = await fetch("/api/functions/getbookingsdata",{
+        const result = await customerFetch("/api/functions/getbookingsdata",{
             headers: {
                 'Content-Type' : 'application/json'
             },

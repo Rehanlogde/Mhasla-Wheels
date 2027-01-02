@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Edit, Plus, Trash2 } from "lucide-react";
@@ -36,7 +37,7 @@ useEffect(()=>{
 },[])
   const getdata = async()=>{
     setloading(true)
-    const response = await fetch("/api/functions/get-fares-admin", {
+    const response = await adminFetch("/api/functions/get-fares-admin", {
       method : "GET"
     })
     
@@ -81,7 +82,7 @@ useEffect(()=>{
   const handleDelete =async (source:String,  destination : String) => {
 
     alert("Deleting....")
-    const response= await fetch("/api/functions/delete-fare", {
+    const response= await adminFetch("/api/functions/delete-fare", {
       headers : {
         'Content-type' : 'application/json'
       },
@@ -103,7 +104,7 @@ window.location.reload()
   };
 
   const insertnewfare = async () => {
-      const response = await fetch("/api/functions/insert-new-fare", {
+      const response = await adminFetch("/api/functions/insert-new-fare", {
         headers : {
           'Content-type' : 'application/json'
         }
@@ -129,7 +130,7 @@ window.location.reload()
       }
   }
   const updatefare = async () => {
-      const response = await fetch("/api/functions/update-fare", {
+      const response = await adminFetch("/api/functions/update-fare", {
         headers : {
           'Content-type' : 'application/json'
         }

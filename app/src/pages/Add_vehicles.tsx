@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {toast} from 'sonner'
@@ -37,7 +38,7 @@ export default function Addvehicles() {
         formData.append("year", String(year))
         formData.append("priceperkm", String(priceperkm))
 
-        const res = await fetch("/api/functions/add-vehicles",{
+        const res = await adminFetch("/api/functions/add-vehicles",{
           method :'POST',
           body : formData
         })

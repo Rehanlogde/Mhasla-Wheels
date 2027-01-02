@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 import { useEffect, useState } from "react";
 import { Globe, MapPin, PencilLine, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -62,7 +63,7 @@ export default function MetadataUpdation() {
 
   const getcontactnumber = async () => {
     try{
-    const response = await fetch("/api/functions/getmetadata/phone_number", {
+    const response = await adminFetch("/api/functions/getmetadata/phone_number", {
       method : 'GET'
     })
     const finalresponse = await response.json()
@@ -81,7 +82,7 @@ export default function MetadataUpdation() {
   
   const getourmission = async () => {
     try{
-    const response = await fetch("/api/functions/getmetadata/our_mission", {
+    const response = await adminFetch("/api/functions/getmetadata/our_mission", {
       method : 'GET'
     })
     const finalresponse = await response.json()
@@ -100,7 +101,7 @@ export default function MetadataUpdation() {
   
   const getaboutus = async () => {
     try{
-    const response = await fetch("/api/functions/getmetadata/about_us", {
+    const response = await adminFetch("/api/functions/getmetadata/about_us", {
       method : 'GET'
     })
     const finalresponse = await response.json()
@@ -119,7 +120,7 @@ export default function MetadataUpdation() {
   
   const getemail = async () => {
     try{
-    const response = await fetch("/api/functions/getmetadata/emailid", {
+    const response = await adminFetch("/api/functions/getmetadata/emailid", {
       method : 'GET'
     })
     const finalresponse = await response.json()
@@ -139,7 +140,7 @@ export default function MetadataUpdation() {
   
   const getourstory = async () => {
     try{
-    const response = await fetch("/api/functions/getmetadata/our_story", {
+    const response = await adminFetch("/api/functions/getmetadata/our_story", {
       method : 'GET'
     })
     const finalresponse = await response.json()
@@ -158,7 +159,7 @@ export default function MetadataUpdation() {
 
   const getaddress = async () => {
     try {
-      const response = await fetch("/api/functions/getmetadata/address", {
+      const response = await adminFetch("/api/functions/getmetadata/address", {
         method: "GET",
       })
       const finalresponse = await response.json()
@@ -256,7 +257,7 @@ export default function MetadataUpdation() {
     console.log(`updatefield name : ${updatefieldname}, updatedata : ${updatedata} `);
 
     
-    const response = await fetch("/api/functions/updatemetadata", {
+    const response = await adminFetch("/api/functions/updatemetadata", {
         headers : {
             'Content-type' :'application/json'
         },

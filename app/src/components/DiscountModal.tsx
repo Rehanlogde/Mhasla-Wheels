@@ -12,8 +12,8 @@ import {
 export interface Discount {
   discount_id: number | string;
   percent_of_discount: number | string;
-  expiry_date: string;
-  expiry_time: string;
+  expiry_date: string | null;
+  expiry_time: string | null;
 }
 
 interface DiscountModalProps {
@@ -38,7 +38,9 @@ export default function DiscountModal({
               {discount.percent_of_discount}% off
             </DialogTitle>
             <DialogDescription className="text-gray-300">
-              Expires on {discount.expiry_date.split("T")[0]} at {discount.expiry_time}
+              {discount.expiry_date
+                ? `Expires on ${discount.expiry_date.split("T")[0]}${discount.expiry_time ? ` at ${discount.expiry_time}` : ""}`
+                : "No expiry date"}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

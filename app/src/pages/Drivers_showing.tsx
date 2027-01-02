@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 import { title } from "process";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -17,7 +18,7 @@ export default function Driversdata() {
         const [refresh, setrefresh] = useState(true)
 
     const deleteDriver = async (_driverId: string) => {
-        const result = await fetch("/api/functions/driverdeletion", {
+        const result = await adminFetch("/api/functions/driverdeletion", {
             headers :{
                 'Content-type' : 'application/json'
             },
@@ -47,7 +48,7 @@ toast.error("Error occured at server side ! Failed to delete driver")
     const driversdatagetting = async () => {
         setLoading(true)
         try {
-            const result = await fetch("/api/functions/showdrivers")
+            const result = await adminFetch("/api/functions/showdrivers")
             const finalresult = await result.json()
 
             if (finalresult?.ok) {

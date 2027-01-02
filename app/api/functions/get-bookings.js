@@ -5,12 +5,10 @@ export async function handler(event) {
   const auth = event.headers.authorization || "";
   const token = auth.replace("Bearer ", "").trim();
 
-  // 🔒 Admin authentication
-  if (token !== process.env.ADMIN_TOKEN) {
-    return {
-      statusCode: 403,
-      body: JSON.stringify({ error: "Unauthorized" }),
-    };
+  if (token==null) {return res.status(403).json({
+    ok : false,
+    message : "User is unauthorized"
+  })
   }
 
   try {

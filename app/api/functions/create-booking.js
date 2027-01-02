@@ -4,6 +4,7 @@ import { v4 as uuidv4 } from "uuid";
 import sgMail from "@sendgrid/mail";
 import * as mailfunctions from "./mailfunctions.js";
   import * as whatsappmessagesending from "./whatsappops.js"
+import getBookingDetailForSecondBookingDiscount from "./check_second_booking_discount.js";
 if (process.env.SENDGRID_API_KEY) {
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 }
@@ -39,8 +40,8 @@ export async function handler(event) {
       totalCredits,
       isdiscountused,
       discountpercent,
-      discountid
-      
+      discountid,
+      actualFare
     } = payload;
 
     if (!pickup_location) {
@@ -74,14 +75,14 @@ export async function handler(event) {
          WHERE customer_id = $1 
            AND pickup_location = $2 
            AND journey_type = $5
-           AND COALESCE(drop_location, '') = COALESCE($3, '')
+           AND drop_location = $3
            AND depart_date = $4
-           AND status NOT IN ('rejected', 'completed')
+           AND status NOT IN ('rejected', 'finished')
          LIMIT 1`,
-        [customer_id, pickup_location, drop_location || '', depart_date, journey_type]
+        [customer_id, pickup_location, drop_location, depart_date, journey_type]
       );
 
-      if (duplicateCheck.rows.length > 0) {
+      if (duplicateCheck.rowCount > 0) {
         return {
           statusCode: 409,
           body: JSON.stringify({
@@ -109,10 +110,10 @@ export async function handler(event) {
         id, booking_code, customer_id, name, phone, email, pickup_location,
         drop_location, journey_type, custom_journey_details, custom_rate,
         custom_unit, depart_date, depart_time, return_date, return_time,
-        vehicle_id, coupon_code, status, ride_date, created_at, vehiclename, members, driverid, fare, address, drivername, isCreditsUsed, is_net_profit_calculated, is_discount_used, rate_of_discount_used
+        vehicle_id, coupon_code, status, ride_date, created_at, vehiclename, members, driverid, fare, address, drivername, isCreditsUsed, is_net_profit_calculated, is_discount_used, rate_of_discount_used, actual_fare
       )
       VALUES (
-        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,'pending',$19,NOW(),$20, $21, $22, $23, $24, $25,$26, $27, $28, $29
+        $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,'pending',$19,NOW(),$20, $21, $22, $23, $24, $25,$26, $27, $28, $29, $30
       )
       RETURNING *;
     `;
@@ -141,7 +142,7 @@ export async function handler(event) {
       members, driver_id, fare, address, drivername,
       iscreditused, false,
       isdiscountused,discountpercent,
-
+      actualFare
     ];
 
     const { rows } = await pool.query(query, values);
@@ -164,7 +165,7 @@ export async function handler(event) {
         console.log("is creditused is false")
       }
    // await whatsappmessagesending.sendsmsmessage("Booking done")
-    await mailfunctions.sendmail("Booking Confirmed", safeEmail, `
+     mailfunctions.sendmail("Booking Created", safeEmail, `
       <p>Hi <strong>${safeName}</strong>,</p>
       <p>Your booking has been successfully created! Here are your details:</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -187,7 +188,7 @@ export async function handler(event) {
       </table>
       <p style="margin-top:20px;color:#a3a3a3;">We'll notify you once your booking is confirmed. Thank you for choosing Mhasla Wheels!</p>
     `)
-   await  mailfunctions.sendmailtoadmin("New Booking Request", `
+     mailfunctions.sendmailtoadmin("New Booking Request", `
       <p.><strong>New booking request received!</strong></p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
         <tr><td style="padding:8px 12px;border-bottom:1px solid #2a2a2a;color:#dc2626;font-weight:600;">Booking Code</td><td style="padding:8px 12px;border-bottom:1px solid #2a2a2a;">${booking_code}</td></tr>
@@ -227,8 +228,11 @@ export async function handler(event) {
       console.log(couponcode)
       console.log("Coupon code received is null")
     }    
-
-    var query2 = "DELETE FROM customer_discounts WHERE customer_id = $1 AND discount_id = $2"
+    console.log("Validating something")
+    console.log(discountid!=null)
+    console.log(discountid)
+    if(discountid!=null && isdiscountused){
+    var query2 = "UPDATE customer_discounts SET is_claimed = true WHERE customer_id = $1 AND  discount_id = $2"
     var result = await pool.query(query2, [customer_id, discountid])
     console.log("Query result")
     console.log(result.rowCount)
@@ -237,6 +241,10 @@ export async function handler(event) {
     if (result.rowCount > 0) {
       console.log("Deletion successful !")
     }
+  }
+
+  getBookingDetailForSecondBookingDiscount(customer_id)
+  
       return {
       statusCode: 200,
       body: JSON.stringify({

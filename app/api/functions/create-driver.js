@@ -5,8 +5,8 @@ export default async function handlecreation(event) {
     try{
         const requesteddata = JSON.parse(event.body);
         console.log(requesteddata)
-        
-        requesteddata.password = await bcrypt.hash(requesteddata.password, 10)
+        var mhaslawheelsdriverpassword = await process.env.DRIVER_PASSWORD
+        requesteddata.password = await bcrypt.hash(mhaslawheelsdriverpassword, 10)
         const values = Object.values(requesteddata)
         console.log(values)
         const dbquery = `INSERT INTO drivers(name, location, contact_number, email, password) VALUES($1,$2,$3,$4,$5)`

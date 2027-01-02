@@ -10,7 +10,6 @@ export default async function getCreditsapp(req,res) {
     const dbresult = await pool.query(dbquery, [emailid])
 
     if (dbresult.rowCount > 0) {
-        console.log("This  is being passed : ", dbresult.rows[0]['amount'])
             return res.json({
                 ok : true,
                 data : dbresult.rows[0]['mw_credits']

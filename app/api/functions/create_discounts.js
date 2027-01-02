@@ -6,6 +6,10 @@ import { sendmailtoadmin, sendmailtosuperuser } from './mailfunctions.js';
 export default async function createDiscount(req,res) {
 
     try {
+        var admintoken = req.get("Authorization")
+        if (admintoken==null) {
+            
+        }
         
         const {expDate, expTime, discountRate, isForAllUser } = req.body
             
@@ -17,8 +21,8 @@ export default async function createDiscount(req,res) {
         var result = await pool.query(query, [discountRate, isForAllUser])
 
         if (result.rowCount == 0) {
-        query = "INSERT INTO discounts(discount_id, percent_of_discount, created_at, expiry_date,expiry_time, is_active, to_pop_up) VALUES ($1,$2,$3,$4,$5,$6,$7)"
-            result = await pool.query(query, [discountId,discountRate, createdDate,expDate,expTime, true, isForAllUser ])
+        query = "INSERT INTO discounts( percent_of_discount, created_at, expiry_date,expiry_time, is_active, to_pop_up) VALUES ($1,$2,$3,$4,$5,$6)"
+            result = await pool.query(query, [discountRate, createdDate,expDate,expTime, true, isForAllUser ])
             if (result.rowCount > 0) {
                 console.log("Query executed")
                 if(isForAllUser) {

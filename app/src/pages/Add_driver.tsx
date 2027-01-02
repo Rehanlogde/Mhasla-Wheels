@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 
 import {Button} from "@/components/ui/button"; 
 
@@ -10,19 +11,18 @@ import { toast } from "sonner";
     const [drivercontactnumber, changecontactnumber] = useState(0)
     const [driverlocation, changelocation] = useState("")
     const [driveremail, changeemail] = useState("")
-    const [password, changepassword] = useState("")
     const [creatinguser, changecreateuser] =  useState(false)
 
     const adddriver = async ()=>{
         console.log("addding....")
-        const res = await fetch("/api/functions/create-driver",{
+        const res = await adminFetch("/api/functions/create-driver",{
             headers : {
                 "Content-Type" : 'application/json'
 
             },
             method  : 'POST',
             body : JSON.stringify({
-                drivername, driverlocation, drivercontactnumber, driveremail, password
+                drivername, driverlocation, drivercontactnumber, driveremail, password : ''
             })
                 })
                 console.log("request sent ha")
@@ -116,19 +116,6 @@ import { toast } from "sonner";
           />
         </div>
         
-        <div className="mb-6">
-          <label className="block text-sm font-medium mb-1 text-gray-300">
-            Password
-          </label>
-          <input
-            type="text"
-            onChange={(value) =>changepassword(value.target.value)}
-            required
-            className="glass-input w-full px-4 py-2 rounded-md bg-[#111] text-white border border-gray-600 focus:ring-2 focus:ring-red-600 outline-none transition"
-            placeholder="Enter password"
-          />
-        </div>
-
         <Button
           type="submit"
           disabled = {creatinguser}

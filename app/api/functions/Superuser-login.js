@@ -3,15 +3,13 @@ import {pool} from "../db.js";
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 export default async function Superuserlogin(event) {
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: "Method Not Allowed" };
-  }
+  
 
   try {
     const { username, password } = JSON.parse(event.body || "{}");
     console.log("got request")
     
-    const dbquery = `SELECT email, password FROM superuser where email = $1`;
+    const dbquery = `SELECT email, password, id FROM superuser where email = $1`;
     
     const {rows} = await pool.query(dbquery, [username])
     console.log(rows.length)
@@ -29,7 +27,7 @@ export default async function Superuserlogin(event) {
         console.log(rows)
     if (username === rows[0].email && bcrypt.compare(password, rows[0]['password'])) {
         const jwtkey = process.env.JWT_SECRET
-    const token =jwt.sign({username}, jwtkey, {expiresIn : '7d'})
+    const token =jwt.sign({username, id: rows[0]['id']}, jwtkey, {expiresIn : '7d'})
 
       return {
         statusCode: 200,

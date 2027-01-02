@@ -6,8 +6,11 @@ export async function handler(req, res) {
         return res.status(405).json({ error: "Method Not Allowed" });
     }
 
-    const auth = req.headers.authorization || "";
-    const token = auth.replace("Bearer ", "").trim();
+    const authorization = req.get("Authorization");
+    const token = authorization?.trim().replace(/^Bearer(?:\s+|$)/i, "").trim();
+    if (!token) {
+        return res.status(401).json({ ok: false, message: "Not authorized" });
+    }
     if (token !== process.env.ADMIN_TOKEN) {
         return res.status(403).json({ error: "Unauthorized" });
     }

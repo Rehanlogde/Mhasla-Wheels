@@ -23,6 +23,7 @@ import AuthCallback from "./pages/AuthCallback";
 import AdminLogin from "./pages/AdminLogin";
 import AdminBookings from "./pages/AdminBookings";
 import ProfitCalcPage from "./pages/profitcalcpage";
+import { showProfits as ShowProfits } from "./pages/profits-showing";
 import AdminFleet from "@/pages/AdminFleet";
 import AdminSettings from "@/pages/AdminSettings";
 import AdminMetadataConsole from "./pages/AdminMetadataConsole";
@@ -58,6 +59,7 @@ import LoyaltyProgram from "./pages/Loyalty_program";
 import UserrInformation from "./pages/UsersInfoFetching";
 import VehicleLogin from "./pages/vehiclelogin";
 import VehicleDashboard from "./pages/vehicle-dashboard";
+import SuperCreateBooking from "./pages/superuserCreateBooking";
 
 const queryClient = new QueryClient();
 
@@ -119,6 +121,7 @@ const App = () => {
                 <Route path="bookings" element={<AdminBookings />} />
                 <Route path="createbooking" element={<BookingPage isadmin = {true} />} />
                 <Route path="net-profit" element={<ProfitCalcPage />} />
+                <Route path="booking-profits" element={<ShowProfits />} />
                 <Route path="loyaltyProgram" element= {<LoyaltyProgram />}/>
                 <Route path="Fares-list" element = {<FaresAdmin />}/>
                 <Route path="fleet" element={<AdminFleet />} />
@@ -144,7 +147,7 @@ const App = () => {
 <Route path="/superuser" element={<Superuserlayout />}>
 <Route path="scanner" element = {< Scanner/>}/>
      <Route path="createbooking" element={<BookingPage issuperuser = {true} />} />             
-    <Route path="createbookingsuperuser" element={<AdminCreateBooking />} />
+    <Route path="createbookingsuperuser" element={<SuperCreateBooking />} />
                
   <Route path="bookings" element={<Superuser_booking />} />
   <Route path="payments" element={<Superuser_payment />}/>

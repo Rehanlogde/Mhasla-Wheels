@@ -1,4 +1,5 @@
 // netlify/functions/admin-login.js
+import jwt  from "jsonwebtoken";
 import {pool} from "../db.js"
 import * as bcrypt from'bcrypt' ;
 export async function handler(event) {
@@ -22,7 +23,8 @@ export async function handler(event) {
       console.log("username is right")
       console.log(isValid)
     }
-     if (username === result.rows[0].email && isValid) {
+    if (username === result.rows[0].email && isValid) {
+       var email = result.rows[0].email
         console.log("updating the tokens")
         
         var dbquery = `DELETE FROM userstokens where username = $1`
@@ -30,16 +32,17 @@ export async function handler(event) {
         await pool.query(dbquery, [username])
         
         console.log("executing the query of insertion now")
+        //dbquery = `INSERT INTO public.userstokens(userrole, username, usertoken) values ($1,$2,$3)`
         
-        dbquery = `INSERT INTO public.userstokens(userrole, username, usertoken) values ($1,$2,$3)`
-        
-         await pool.query(dbquery, ["admin", username, ADMIN_TOKEN])
-          console.log("token added")
-      return {
+         //await pool.query(dbquery, ["admin", username, ADMIN_TOKEN])
+              const jwtkey = process.env.JWT_SECRET
+              const admintoken =jwt.sign({email, role: "admin"}, jwtkey, {expiresIn : '30d'})
+
+          return {
         statusCode: 200,
         body: JSON.stringify({
           ok: true,
-          token: ADMIN_TOKEN,
+          token: admintoken,
           message: "Login successful",
         }),
       };

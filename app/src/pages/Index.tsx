@@ -1,3 +1,4 @@
+import { customerFetch } from "@/lib/adminFetch";
 import { useEffect, useState } from "react";
 import {
   Car,
@@ -45,8 +46,9 @@ const Index = () => {
 
   const checkDiscounts =async ()=>{
     var token = localStorage.getItem("CUSTOMER_TOKEN")
+    if (!token) return;
     
-    var response =  await fetch("/api/functions/get-discounts", {
+    var response =  await customerFetch("/api/functions/get-discounts", {
       headers : {
         'Authorization' : token
       },
@@ -65,8 +67,8 @@ const Index = () => {
 
   const claimDiscount = async()=>{
 var token = localStorage.getItem("CUSTOMER_TOKEN")
-    
-      var response = await fetch("/api/functions/enroll-in-discount",{
+    if(token !=null){
+      var response = await customerFetch("/api/functions/enroll-in-discount",{
         headers : {
           'Content-Type' : 'application/json'
           ,
@@ -86,10 +88,13 @@ var token = localStorage.getItem("CUSTOMER_TOKEN")
       await new Promise(resolve => setTimeout(resolve, 1500))
       showNextDiscount()
       }
+    }
   const showNextDiscount = () => {
     if (currentDiscountItem.length <= 1) setshowmodal(false);
+    else{
     setcurrentdiscountitem(discounts => discounts.slice(1));
-  };
+  
+  }};
 
   const fetchFleet = async () => {
     try {

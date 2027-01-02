@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import ReactDatePicker from "react-datepicker";
@@ -50,15 +51,14 @@ export default function AdminCreateBooking({ carid = "" }: { carid?: string }) {
   const [places, setPlaces] = useState<string[]>([]);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [drivers, setDrivers] = useState<{ id: string; name: string }[]>([]);
-
   const capacity = Number(vehicles.find(({ vehicleid }) => vehicleid === vehicle)?.capacity);
 
   async function getBookingOptions() {
     try {
       const [placesResponse, vehiclesResponse, driversResponse] = await Promise.all([
-        fetch("/api/functions/get-place-name"),
-        fetch("/api/functions/get-vehicles"),
-        fetch("/api/functions/getdriversdetailforbookingmodule"),
+        adminFetch("/api/functions/get-place-name"),
+        adminFetch("/api/functions/get-vehicles"),
+        adminFetch("/api/functions/getdriversdetailforbookingmodule"),
       ]);
       const placesData = await placesResponse.json();
       const fleetData = await vehiclesResponse.json();
@@ -96,7 +96,7 @@ export default function AdminCreateBooking({ carid = "" }: { carid?: string }) {
 
     async function calculateFare() {
       try {
-        const response = await fetch("/api/functions/fare-calculation", {
+        const response = await adminFetch("/api/functions/fare-calculation", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -132,7 +132,7 @@ export default function AdminCreateBooking({ carid = "" }: { carid?: string }) {
     try {
       const query = new URLSearchParams({ customername: name });
       const token = localStorage.getItem("ADMIN_TOKEN");
-      const response = await fetch(`/api/functions/getmathcingcustomers?${query}`, {
+      const response = await adminFetch(`/api/functions/getmathcingcustomers?${query}`, {
         headers: { Authorization: `Bearer ${token ?? ""}` },
       });
       const result = await response.json();
@@ -176,7 +176,7 @@ export default function AdminCreateBooking({ carid = "" }: { carid?: string }) {
 
     setSubmitting(true);
     try {
-      const response = await fetch("/api/functions/create-booking", {
+      const response = await adminFetch("/api/functions/create-booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

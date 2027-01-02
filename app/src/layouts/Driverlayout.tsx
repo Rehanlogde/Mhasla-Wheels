@@ -1,3 +1,4 @@
+import { readDriverToken } from "@/lib/adminFetch";
 // src/layouts/AdminLayout.tsx
 import { useEffect } from "react";
 import { Outlet, useNavigate, useLocation, Link } from "react-router-dom";
@@ -15,13 +16,14 @@ export default function Driverlayout() {
 
     // 🔐 Protect admin routes
     useEffect(() => {
-        const token = localStorage.getItem("Driver_token");
+        const token = readDriverToken();
         if (!token) {
             navigate("/driver/login");
         }
     }, [navigate]);
 
     const handleLogout = () => {
+        localStorage.removeItem("DRIVER_TOKEN");
         localStorage.removeItem("Driver_token");
         window.location.href = "/driver/login";
     };

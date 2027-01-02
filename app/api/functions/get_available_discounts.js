@@ -21,10 +21,11 @@ FROM (
       FROM customer_discounts AS cd
       WHERE cd.customer_id = $1
               AND cd.discount_id = discounts.discount_id
+              
     ) AS totalcount
   FROM discounts
 ) AS d
-WHERE d.totalcount = 0;
+WHERE d.totalcount = 0 AND d.is_active = TRUE AND d.to_pop_up = TRUE;
 `;
 
                 const result2 = await pool.query(query2, [decodedtoken['id']]);

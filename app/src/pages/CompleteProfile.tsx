@@ -1,3 +1,4 @@
+import { customerFetch } from "@/lib/adminFetch";
 // src/pages/CompleteProfile.tsx
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -32,7 +33,7 @@ const CompleteProfile = () => {
     setError(null);
 
     try {
-      const res = await fetch("/api/functions/update-profile", {
+      const res = await customerFetch("/api/functions/update-profile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

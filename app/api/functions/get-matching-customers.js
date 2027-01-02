@@ -2,10 +2,12 @@ import { error } from "console"
 import { pool } from "../db.js"
 
 export default async function getMatchingCustomers(req,res) {
-    const adminToken = process.env.ADMIN_TOKEN;
-    if (!adminToken || req.get("Authorization") !== `Bearer ${adminToken}`) {
-        return res.status(403).json({ ok: false, message: "Unauthorized" });
+    const authorization = req.get("Authorization");
+    const token = authorization?.trim().replace(/^Bearer(?:\s+|$)/i, "").trim();
+    if (!token) {
+        return res.status(401).json({ ok: false, message: "Not authorized" });
     }
+    
 
     try {
         var name = req.query.customername

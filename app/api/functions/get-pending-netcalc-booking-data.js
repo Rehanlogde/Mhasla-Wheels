@@ -3,8 +3,16 @@ import { pool } from "../db.js"
 export default async function getVehicleBookingDataWithoutNetProfit(req,res) {
 
     try{
+            var token = req.get("Authorization")
+            if (token ==null) {
+                return res.status(401).json({
+                    ok : false, 
+                    message :  "Not authorized"
+                })
+                } 
+        
         var query = "SELECT * from bookings where is_net_profit_calculated = $1 AND status = $2"
-        var result = await pool.query(query, [false, "Finished"])
+        var result = await pool.query(query, [false, "finished"])
         console.log("Executing")
         if (result.rowCount > 0 ) {
             console.log("Got the bookings whose net profit isn't calculated")

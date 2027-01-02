@@ -1,3 +1,4 @@
+import { driverFetch } from "@/lib/adminFetch";
 import { useState } from 'react';
 import {toast} from 'sonner';
 export default function Driverbookings() {
@@ -5,7 +6,7 @@ export default function Driverbookings() {
     const [bookingdata, changepdata] = useState([])
     
     const gettingbookingsdetails = async ()=>{
-        const res = await fetch("/api/functions/driver-bookings", {
+        const res = await driverFetch("/api/functions/driver-bookings", {
             headers : {
                 'Content-Type' :'application/json'
             

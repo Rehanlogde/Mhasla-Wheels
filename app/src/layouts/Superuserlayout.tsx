@@ -101,7 +101,7 @@ export default function Superuserlayout() {
 
             {/* Page Content */}
             <main className="glass-dashboard-content">
-                <Outlet />
+                <Outlet context="superuser" />
             </main>
         </div>
     );

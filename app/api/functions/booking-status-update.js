@@ -13,7 +13,7 @@ export default async function updatingbookingandcarstatus(req, res) {
     const { bookingid, status, vehicleid, emailid, pickup, destination, vehiclename, driverid, fare } = req.body
 
     console.log("got the data : ", bookingid, status, vehicleid)
-if (status!="Rejected") {
+if (status!="rejected") {
   
 
     var query = "select * from drivers where id = $1"
@@ -31,7 +31,7 @@ if (status!="Rejected") {
     if (result.rowCount >= 1) {
       var dbquery2
 
-      if (status === "Started") {
+      if (status === "started") {
 
         dbquery2 = "UPDATE mw_vehicles set vehiclestatus = $1 where vehicleid = $2 "
 
@@ -44,7 +44,7 @@ if (status!="Rejected") {
         }
 
       }
-      else if (status === "Finished" || status != "Started") {
+      else if (status === "finished" || status != "started" ) {
 
         dbquery2 = "UPDATE mw_vehicles set vehiclestatus = $1 where vehicleid = $2"
         var result2 = await pool.query(dbquery2, ['available', vehicleid])
@@ -57,7 +57,7 @@ if (status!="Rejected") {
       }
 
       switch (status) {
-        case "Confirmed":/* await sendsmsmessage(
+        case "confirmed":/* await sendsmsmessage(
           `Booking Confirmed
 ID:${bookingid}
 Vehicle:${vehiclename || "-"}
@@ -66,7 +66,7 @@ Drop:${destination || "-"}
 Driver:${driverName}
 Contact:${driverContact}`
         );*/
-          await sendmail("Booking Confirmed ✅", emailid, `
+           sendmail("Booking Confirmed ✅", emailid, `
       <p>Hi there!</p>
       <p>Great news — <strong>your ride has been confirmed!</strong> We're all set and ready to get you where you need to go.</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -84,7 +84,7 @@ Contact:${driverContact}`
         <img src="https://raw.githubusercontent.com/Rehanlogde/Mhasla_wheels_images/main/Ride_confirmed.png" alt="Have a safe journey!" style="max-width:100%;border-radius:10px;border:1px solid #2a2a2a;" />
       </div>
       `)
-          await sendmailtoadmin("Booking Confirmed — Admin Notification", `
+           sendmailtoadmin("Booking Confirmed — Admin Notification", `
       <p>Dear Admin,</p>
       <p>The following booking has been <strong style="color:#22c55e;">confirmed</strong> and the customer has been notified accordingly.</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -100,7 +100,7 @@ Contact:${driverContact}`
     
     
       `)
-        await sendmailtosuperuser("Booking Confirmed — Manager Notification", `
+         sendmailtosuperuser("Booking Confirmed — Manager Notification", `
       <p>Dear Manager,</p>
       <p>The following booking has been <strong style="color:#22c55e;">confirmed</strong> and the customer has been notified accordingly.</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -116,7 +116,7 @@ Contact:${driverContact}`
     
       `)
           break;
-        case "Started":
+        case "started":
           /*await sendsmsmessage(
             `Ride Started 🚗
 Booking: ${bookingid}
@@ -126,7 +126,7 @@ Drop: ${destination || "-"}
 Driver: ${driverName}
 Contact: ${driverContact}`
           );*/
-          await sendmail("Your Ride Has Started 🚀", emailid, `
+           sendmail("Your Ride Has Started 🚀", emailid, `
       <p>Hey!</p>
       <p><strong>Your ride is on the move!</strong> Your driver is heading to pick you up. Buckle up and enjoy the journey!</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -144,7 +144,7 @@ Contact: ${driverContact}`
       </div>
     `)
     
-          await sendmailtoadmin("Ride Started — Admin Notification", `
+           sendmailtoadmin("Ride Started — Admin Notification", `
       <p>Dear Admin,</p>
       <p>The following ride has been <strong style="color:#facc15;">started</strong>. The assigned vehicle status has been updated to <strong>occupied</strong>.</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -159,7 +159,7 @@ Contact: ${driverContact}`
       <p style="margin-top:16px;color:#a3a3a3;">Vehicle has been marked as occupied. Monitor the ride progress from the admin dashboard.</p>
     `)
     
-          await sendmailtosuperuser("Ride Started — Admin Notification", `
+           sendmailtosuperuser("Ride Started — Admin Notification", `
       <p>Dear Manager,</p>
       <p>The following ride has been <strong style="color:#facc15;">started</strong>. The assigned vehicle status has been updated to <strong>occupied</strong>.</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -174,7 +174,7 @@ Contact: ${driverContact}`
       <p style="margin-top:16px;color:#a3a3a3;">Vehicle has been marked as occupied. Monitor the ride progress from the admin dashboard.</p>
     `)
           break;
-        case "Finished":
+        case "finished":
             //loyaly program destructing
             const dbquery = "UPDATE customers set mw_credits = mw_credits + $1 where email = $2"
             var creditstobeadded = (1/100) * fare
@@ -199,7 +199,7 @@ Status: Completed
 Thanks for riding with Mhasla Wheels!`
           );*/
 
-          await sendmail("Ride Completed 🏁", emailid, `
+           sendmail("Ride Completed 🏁", emailid, `
       <p>Hello!</p>
       <p><strong>Your ride has been completed!</strong> We hope you had an amazing experience with us. Your comfort and safety are what drive us — literally! 😄</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -218,7 +218,7 @@ Thanks for riding with Mhasla Wheels!`
         <img src="https://raw.githubusercontent.com/Rehanlogde/Mhasla_wheels_images/main/Journey_ending.png" alt="Have a safe journey!" style="max-width:100%;border-radius:10px;border:1px solid #2a2a2a;" />
       </div>
       `)
-          await sendmailtoadmin("Ride Completed — Admin Notification", `
+           sendmailtoadmin("Ride Completed — Admin Notification", `
       <p>Dear Admin,</p>
       <p>The following ride has been <strong style="color:#22c55e;">completed</strong>. The assigned vehicle has been released and its status updated to <strong>available</strong>.</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -232,7 +232,7 @@ Thanks for riding with Mhasla Wheels!`
       </table>
       <p style="margin-top:16px;color:#a3a3a3;">This booking has been closed. Vehicle is now available for new assignments.</p>
     `)
-    await sendmailtosuperuser(
+     sendmailtosuperuser(
       "Ride Completed — Admin Notification", `
       <p>Dear Manager,</p>
       <p>The following ride has been <strong style="color:#22c55e;">completed</strong>. The assigned vehicle has been released and its status updated to <strong>available</strong>.</p>
@@ -249,7 +249,7 @@ Thanks for riding with Mhasla Wheels!`
     `
     )
           break;
-        case "Rejected":
+        case "rejected":
           /*await sendsmsmessage(
             `Booking Rejected
 ID:${bookingid}
@@ -257,7 +257,7 @@ Vehicle:${vehiclename || "-"}
 Pickup:${pickup || "-"}
 Drop:${destination || "-"}
 Status:Rejected`
-          ); */await sendmail("Booking Update ❌", emailid, `
+          ); */ sendmail("Booking Update ❌", emailid, `
       <p>Hi there,</p>
       <p>We're really sorry to let you know that <strong>your booking has been rejected</strong>. 😔</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -274,7 +274,7 @@ Status:Rejected`
         <img src="https://raw.githubusercontent.com/Rehanlogde/Mhasla_wheels_images/main/Ride_Rejected.png" alt="Have a safe journey!" style="max-width:100%;border-radius:10px;border:1px solid #2a2a2a;" />
       </div>
       `)
-          await sendmailtoadmin("Booking Rejected — Admin Notification", `
+           sendmailtoadmin("Booking Rejected — Admin Notification", `
       <p>Dear Admin,</p>
       <p>The following booking has been <strong style="color:#ef4444;">rejected</strong>. The customer has been notified about the cancellation.</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">
@@ -288,7 +288,7 @@ Status:Rejected`
       </table>
       <p style="margin-top:16px;color:#a3a3a3;">The vehicle status has been set back to available. No further action is required unless a follow-up is needed.</p>
     `)
-     await sendmailtosuperuser("Booking Rejected — Admin Notification", `
+      sendmailtosuperuser("Booking Rejected — Admin Notification", `
       <p>Dear Manager,</p>
       <p>The following booking has been <strong style="color:#ef4444;">rejected</strong>. The customer has been notified about the cancellation.</p>
       <table role="presentation" cellpadding="6" cellspacing="0" style="font-size:14px;color:#d4d4d4;line-height:1.6;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;width:100%;background-color:#1a1a1a;">

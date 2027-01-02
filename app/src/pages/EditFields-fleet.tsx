@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Save, X } from "lucide-react";
@@ -22,7 +23,7 @@ export default function EditFleet({vehicledata, onclose}) {
 
 
     async function submitEdits() {
-        const result = await fetch("/api/functions/editFleetVehicle", {
+        const result = await adminFetch("/api/functions/editFleetVehicle", {
             headers : {
                 'Content-type' : 'application/json'
             },

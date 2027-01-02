@@ -12,26 +12,29 @@ export default async function getvehicleBookingData(req,res) {
         var query = "SELECT id, booking_code, driverid, drivername,driverid, fare, email, vehiclename, vehicle_id, name,phone, pickup_location, drop_location, status from bookings where vehicle_id = $1 AND status != $2 AND status != $3 AND (depart_date + depart_time::time) >= CURRENT_TIMESTAMP"
         
 
-        var queryResult = await pool.query(query, [tokendecode['vehicleid'], 'Rejected', 'Finished'])
+        var queryResult = await pool.query(query, [tokendecode['vehicleid'], 'rejected', 'finished'])
         console.log("rowcount : ", queryResult.rowCount)
         if (queryResult.rowCount >  0) {
             console.log("Success")
 
             var dataToPassed = await sortArray(queryResult.rows)
             return res.status(200).json({
-                ok : false,
+                ok : true,
                 actualdata : dataToPassed
             })
         }
         else{
             return res.status(404).json({
-                ok : false,
+                ok : true,
                 msg : "Vehicle bookings not found !"
             })
         }
     }
     catch(e){
-
+        return res.status(500).json({
+            ok : false,
+            message : "Internal Server Error"
+        })
     }
     
 }

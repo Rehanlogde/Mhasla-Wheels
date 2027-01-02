@@ -1,3 +1,4 @@
+import { useAdminAwareFetch } from "@/lib/adminFetch";
 import { Car, Users, Fuel, Shield, Star } from "lucide-react";
 import Footer from "@/components/Footer";
 import BookingModal from "@/components/BookingModal";
@@ -6,12 +7,12 @@ import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 
 const Fleet = ({isadmin = false, issuperuser = false}) => {
+  const request = useAdminAwareFetch();
   const navigate = useNavigate();
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [vehicles, setVehicles] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [liveUpdating, setLiveUpdating] = useState(false);
-
   const loginPath = isadmin && !localStorage.getItem("ADMIN_TOKEN")
     ? "/admin/login"
     : issuperuser && !localStorage.getItem("Superuser_token")
@@ -22,10 +23,11 @@ const Fleet = ({isadmin = false, issuperuser = false}) => {
     if (loginPath) navigate(loginPath, { replace: true });
   }, [loginPath, navigate]);
 
+
   const fetchVehicles = async () => {
     try {
       setLoading(true);
-      const res = await fetch("/api/functions/get-vehicles"); 
+      const res = await request("/api/functions/get-vehicles"); 
       const json = await res.json();
 
       if (!res.ok) {

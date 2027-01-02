@@ -1,15 +1,10 @@
-import jwt from "jsonwebtoken"
 import { pool } from "../db.js"
 
 export default async function getDiscountsCustomer(req,res) {
     try {
         
-        var token = req.get("Authorization")
-        let decodedtoken;
-        try {
-            decodedtoken = jwt.verify(token, process.env.JWT_SECRET || "default_jwt_secret_change_me");
-            if (!decodedtoken?.id) throw new Error("Missing customer ID");
-        } catch {
+        const customerId = req.user?.id;
+        if (!customerId) {
             return res.status(401).json({ ok: false, message: "Invalid customer session" });
         }
 
@@ -17,9 +12,9 @@ export default async function getDiscountsCustomer(req,res) {
             SELECT cd.*, d.percent_of_discount, d.expiry_date, d.expiry_time
             FROM customer_discounts AS cd
             JOIN discounts AS d ON d.discount_id = cd.discount_id
-            WHERE cd.customer_id = $1 AND d.is_active = TRUE
+            WHERE cd.customer_id = $1 AND d.is_active = TRUE AND is_claimed = FALSE
         `;
-        var result = await pool.query(query, [decodedtoken['id']])
+        var result = await pool.query(query, [customerId])
 
         if (result.rowCount >0) {
             return res.status(200).json({

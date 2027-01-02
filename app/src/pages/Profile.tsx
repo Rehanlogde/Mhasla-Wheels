@@ -1,3 +1,4 @@
+import { customerFetch } from "@/lib/adminFetch";
   // src/pages/Profile.tsx
   import { useEffect, useState } from "react";
   import { useNavigate, Link } from "react-router-dom";
@@ -26,6 +27,9 @@
     const [fetchError, setFetchError] = useState<string | null>(null);
   const [coupondata, setcoupondata] = useState([])
   const [credits, setCredits] = useState(0)
+  const [claimedDiscounts, setclaimeddiscounts]  = useState([])
+  
+  const [unclaimedDiscounts, setunclaimeddiscounts]  = useState([])
     // Safe display name extraction
     const displayName = customer?.name || customer?.email?.split("@")[0] || "Guest";
 
@@ -43,10 +47,24 @@
       fetchBookings(customer.id);
      
       fetchTotalCredits()
+      fetchDiscounts()
     }, [customer, authLoading, navigate]);
 
+    const fetchDiscounts = async () => {
+      var token  = localStorage.getItem("CUSTOMER_TOKEN")
+      var response = await customerFetch("/api/functions/get-user-account-discounts", {headers: {
+          "Authorization" : token
+        }})
+
+        var finalresponse = await response.json()
+
+        if (response.status == 200) {
+ setclaimeddiscounts(Array.isArray(finalresponse.claimedDiscounts) ? finalresponse.claimedDiscounts : [])
+ setunclaimeddiscounts(Array.isArray(finalresponse.unclaimedDiscounts) ? finalresponse.unclaimedDiscounts : [])
+        }
+    }
     const fetchTotalCredits = async () => {
-      const result = await fetch("/api/functions/getusercredits",{
+      const result = await customerFetch("/api/functions/getusercredits",{
         headers: {
           'Content-type' : 'application/json'
         },
@@ -71,7 +89,7 @@
       setLoading(true);
       setFetchError(null);
       try {
-        const res = await fetch(
+        const res = await customerFetch(
           `/api/functions/get-customer-bookings?customer_id=${encodeURIComponent(
             customer_id
           )}`
@@ -220,6 +238,35 @@
             )}
 
         
+
+            <section className="mt-8 text-left" aria-labelledby="account-discounts">
+              <h2 id="account-discounts" className="mb-4 text-xl font-bold text-white">
+                My Discounts
+              </h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {[
+                  { label: "Claimed", discounts: claimedDiscounts, accent: "bg-emerald-500/10 ring-emerald-500/20", textColor: "text-emerald-300" },
+                  { label: "Unclaimed", discounts: unclaimedDiscounts, accent: "bg-red-500/10 ring-red-500/20", textColor: "text-red-300" },
+                ].map(({ label, discounts, accent, textColor }) => (
+                  <div key={label} className="glass-panel p-4">
+                    <h3 className={`mb-3 inline-flex rounded-full px-3 py-1 text-sm font-semibold ring-1 ${accent} ${textColor}`}>{label}</h3>
+                    {discounts.length === 0 ? (
+                      <p className="text-sm text-gray-400">No {label.toLowerCase()} discounts.</p>
+                    ) : (
+                      <ul className="space-y-2">
+                        {discounts.map((discount, index) => (
+                          <li key={`${discount.discount_id}-${index}`} className={`rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm ${textColor}`}>
+                            {discount.percent_of_discount != null
+                              ? `${discount.percent_of_discount}% off`
+                              : `Discount #${discount.discount_id}`}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
 
             {/* Actions */}
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">

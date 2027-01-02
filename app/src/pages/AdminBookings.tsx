@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 // src/pages/admin/AdminBookings.tsx
 import { useEffect, useState } from "react";
 import { FaFlag } from "react-icons/fa";
@@ -63,7 +64,7 @@ export default function AdminBookings() {
 
     async function getDrivers() {
       try {
-        const response = await fetch("/api/functions/getdriversdetailforbookingmodule");
+        const response = await adminFetch("/api/functions/getdriversdetailforbookingmodule");
         const data = await response.json();
 
         if (response.ok && data.ok && Array.isArray(data.driversnameandid)) {
@@ -82,7 +83,11 @@ export default function AdminBookings() {
     const updatestatusofbooking = async (bookingid, pickup, destination, vehiclename, emailid, driverid, fare)=>{
       console.log("starting the updation of booking")
       setLoading(true)
-      const response = await fetch("/api/functions/updatebookingstatus",{headers :{
+        if (driverid == null) {
+          alert("Choose driver first")
+          return
+        }
+      const response = await adminFetch("/api/functions/updatebookingstatus",{headers :{
         'Content-Type' : 'application/json'
       },
       method : "POST",
@@ -114,7 +119,7 @@ export default function AdminBookings() {
   const fetchBookings = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/functions/get-bookings", {
+      const res = await adminFetch("/api/functions/get-bookings", {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("ADMIN_TOKEN")}`,
         },
@@ -156,7 +161,8 @@ export default function AdminBookings() {
   const confirmBooking = async (booking_code: string) => {
     try {
       
-      const res = await fetch("/api/functions/update-booking", {
+      
+      const res = await adminFetch("/api/functions/update-booking", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -176,13 +182,13 @@ export default function AdminBookings() {
   const rejectBooking = async (booking_code: string) => {
     const reason = prompt("Enter rejection reason (optional):") || "";
     try {
-      const res = await fetch("/api/functions/update-booking", {
+      const res = await adminFetch("/api/functions/update-booking", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${localStorage.getItem("ADMIN_TOKEN")}`,
         },
-        body: JSON.stringify({ booking_code, status: "rejected", reason }),
+        body: JSON.stringify({ booking_code, status: "reject", reason }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Failed to reject booking");
@@ -202,13 +208,16 @@ export default function AdminBookings() {
       <div className="flex flex-col md:flex-row items-center justify-between gap-3">
         <h2 className="break-words text-2xl font-bold text-red-500">Bookings Dashboard</h2>
         <div className="flex flex-col md:flex-row gap-3 w-full md:w-auto">
-          <input
+    
+    {/*       <input
             type="text"
             placeholder="Search by name or code"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="glass-input p-2 bg-[#1A1A1A] border border-gray-700 rounded text-white placeholder-gray-400"
           />
+          
+     */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -218,8 +227,8 @@ export default function AdminBookings() {
             <option value="pending">Pending</option>
             <option value="confirmed">Confirmed</option>
             <option value="rejected">Rejected</option>
-            <option value="in_progress">In Progress</option>
-            <option value="completed">Completed</option>
+            <option value="started">In Progress</option>
+            <option value="finished">Completed</option>
             <option value="custom">Custom Only</option>
           </select>
           <Button onClick={fetchBookings} variant="primary">
@@ -232,17 +241,11 @@ export default function AdminBookings() {
   {[
     { label: "Total", count: bookings.length, color: "text-white" },
     { label: "Pending", count: bookings.filter((b) => b.status === "pending").length, color: "text-yellow-400" },
-    { label: "Confirmed", count: bookings.filter((b) => b.status === "Confirmed").length, color: "text-green-400" },
-    { label: "Rejected", count: bookings.filter((b) => b.status === "Rejected").length, color: "text-red-500" },
-    { label: "Started", count: bookings.filter((b) => b.status === "Started" || b.status === "in_progress").length, color: "text-yellow-200" },
-    { label: "Completed", count: bookings.filter((b) => b.status === "Finished" || b.status === "completed").length, color: "text-blue-400" },
-{ 
-  label: "Total Profit", 
-  count: `₹${bookings.reduce((sum, b) => 
-    sum + (b.fare != null && b.status === "Finished" ? Number(b.fare) : 0)
-  , 0)}`, 
-  color: "text-green-300" 
-}  ].map((stat) => (
+    { label: "Confirmed", count: bookings.filter((b) => b.status === "confirmed").length, color: "text-green-400" },
+    { label: "Rejected", count: bookings.filter((b) => b.status === "rejected").length, color: "text-red-500" },
+    { label: "Started", count: bookings.filter((b) => b.status === "started" || b.status === "in_progress").length, color: "text-yellow-200" },
+    { label: "Completed", count: bookings.filter((b) => b.status === "finished" || b.status === "completed").length, color: "text-blue-400" },
+ ].map((stat) => (
     <div
       key={stat.label}
       className="glass-panel bg-[#1A1A1A] border border-gray-800 rounded-xl shadow-md p-4 text-center"
@@ -302,8 +305,10 @@ export default function AdminBookings() {
                     
                     <td className="p-3 border-b border-gray-800">
                       {b.drivername || "-"} <br />
+                      {(b.status == 'pending' || b.status == 'confirmed') &&
                       <button onClick={() => setChangingDriverFor(b)}>Change the driver</button>
-                    </td>
+                    
+                        }  </td>
                     
                     <td className="p-3 border-b border-gray-800 capitalize text-gray-400">
                       {b.vehiclename || "-"}
@@ -331,14 +336,14 @@ export default function AdminBookings() {
                     <td
                       className={`p-3 border-b border-gray-800 font-semibold capitalize ${b.status === "pending"
                         ? "text-yellow-400"
-                        : b.status === "Confirmed"
+                        : b.status === "confirmed"
                           ? "text-green-400"
                           : b.status === "Rejected" ? "text-red-500" : b.status === "rejected"
                             ? "text-red-500"
                             
-                          : b.status === "Started"
+                          : b.status === "started"
                             ? "text-yellow-200"
-                          : b.status === "Finished"
+                          : b.status === "finished"
                             ? "text-red-500 line-through"
                             : "text-gray-400"
                         }`}
@@ -359,16 +364,17 @@ export default function AdminBookings() {
                         size="sm"
                         className="bg-green-600 hover:bg-green-700 text-white"
                         onClick={() =>{
-                          if (b.drivername !=null) {
-                            
+                          if ( b.drivername.length !=0  ) {
+                            console.log("Driver name : ")
+                            console.log(b.drivername.length)
                             confirmBooking(b.booking_code)
-                            bookingstateupdate = "Confirmed"
+                            bookingstateupdate = "confirmed"
                             vehicleidofbooking = b.vehicle_id
                              updatestatusofbooking(b.booking_code, b.pickup_location, b.drop_location, b.vehiclename, b.email, b.driverid, b.fare)  
-                  
+                
                           }
                           else{
-                            toast.error("Please first selectt driver before proceeding.")
+                            toast.error("Please first select driver before proceeding.")
                           }}
                         }
                       >
@@ -383,7 +389,7 @@ export default function AdminBookings() {
                           {
 
                           rejectBooking(b.booking_code)                          
-                            bookingstateupdate = "Rejected"
+                            bookingstateupdate = "rejected"
                             vehicleidofbooking = b.vehicle_id
                              updatestatusofbooking(b.booking_code, b.pickup_location, b.drop_location, b.vehiclename, b.email, b.driverid, b.fare)  
                   
@@ -406,10 +412,10 @@ export default function AdminBookings() {
                       updatestatusofbooking(b.booking_code, b.pickup_location, b.drop_location, b.vehiclename, b.email, b.driverid, b.fare)  
                     }}>
                       <option value="None">None</option>
-                      <option value="Started">started</option>
-                      <option value="Confirmed">confirmed</option>
-                      <option value="Rejected">rejected</option>
-                      <option value="Finished">finished</option>
+                      <option value="started">started</option>
+                      <option value="confirmed">confirmed</option>
+                      <option value="rejected">rejected</option>
+                      <option value="finished">finished</option>
                     </select>
                 </div>
               }

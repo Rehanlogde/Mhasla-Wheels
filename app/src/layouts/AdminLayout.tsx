@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Outlet, useNavigate, useLocation, Link } from "react-router-dom";
+import { useState } from "react";
+import { Navigate, Outlet, useLocation, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, LogOut, LayoutDashboard } from "lucide-react";
 import {
@@ -15,6 +15,7 @@ const navItems = [
     { label: "Create Booking", path: "/admin/createbooking" },
     { label: "Create Discount", path: "/admin/create-discount" },
     { label: "Net Profit", path: "/admin/net-profit" },
+    { label: "Booking Profits", path: "/admin/booking-profits" },
     { label: "Fleet", path: "/admin/fleet" },
     { label: "Metadata", path: "/admin/metadata" },
     { label: "Settings", path: "/admin/settings" },
@@ -31,16 +32,13 @@ const navItems = [
 ];
 
 export default function AdminLayout() {
-    const navigate = useNavigate();
+
     const location = useLocation();
     const [open, setOpen] = useState(false);
 
-    useEffect(() => {
-        const token = localStorage.getItem("ADMIN_TOKEN");
-        if (!token) {
-            navigate("/admin/login");
-        }
-    }, [navigate]);
+    if (!localStorage.getItem("ADMIN_TOKEN")) {
+        return <Navigate to="/admin/login" replace />;
+    }
 
     const handleLogout = () => {
         localStorage.removeItem("ADMIN_TOKEN");
@@ -110,7 +108,7 @@ export default function AdminLayout() {
             </header>
 
             <main className="glass-dashboard-content">
-                <Outlet />
+                <Outlet context={true} />
             </main>
         </div>
     );

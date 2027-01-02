@@ -1,3 +1,4 @@
+import { customerFetch } from "@/lib/adminFetch";
 import BookingDiscountModal, { type BookingDiscount } from "./BookingDiscountModal";
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -39,7 +40,7 @@ const [iscreditused, setiscreditused] = useState(false)
 const [isdiscountused, setdiscountused] = useState(false)
   const [discountpercent, setrateofdiscount] = useState(0)
   const [discountlist, setdiscountlist] = useState<BookingDiscount[]>([]);
-
+  const [actualFare, setactualfare] = useState(0)
   useEffect(() => {
     const token = customer?.id && localStorage.getItem("CUSTOMER_TOKEN");
     if (!token) return;
@@ -48,7 +49,7 @@ const [isdiscountused, setdiscountused] = useState(false)
 
     async function fetchDiscounts() {
       try {
-        const response = await fetch("/api/functions/getuserdiscounts", {
+        const response = await customerFetch("/api/functions/getuserdiscounts", {
           headers: { Authorization: token },
         });
         if (ignore || response.status === 404) return;
@@ -69,7 +70,7 @@ const [isdiscountused, setdiscountused] = useState(false)
   }, [customer?.id]);
 
 const fetchTotalCredits = async () => {
-      const result = await fetch("/api/functions/getusercredits",{
+      const result = await customerFetch("/api/functions/getusercredits",{
         headers: {
           'Content-type' : 'application/json'
         },
@@ -138,7 +139,7 @@ const [discountid, setdiscountid] = useState(null)
         seatssharing =true      
     }
     console.log("seat sharing response before sharing is ", seatssharing)
-    const response = await fetch("/api/functions/fare-calculation",{
+    const response = await customerFetch("/api/functions/fare-calculation",{
       headers :{
         'Content-type' :'application/json'
       },
@@ -158,15 +159,19 @@ const [discountid, setdiscountid] = useState(null)
       var rate = finalresponse['rate']
       console.log(rate)
       
-      if (formData.journey_type  ==="round_trip") {
+      if (formData.journey_type  === "round_trip") {
         var finalrate = rate*2
-        setrate(finalrate)  
-        }
+        setrate(finalrate)
+        setactualfare(finalrate)  
+      }
       else{
         setrate(rate)
+        setactualfare(rate)
+        console.log(`actual fare value  :${actualFare}`)
       console.log(fare)
         
       }
+
     }
     else{
       toast.error(finalresponse['message'])
@@ -177,7 +182,7 @@ const [discountid, setdiscountid] = useState(null)
   },[vehicleid])
   const getplacesname = async () => {
     console.log("Getting tthe placenames from api calling")
-    const result = await fetch("/api/functions/get-place-name")
+    const result = await customerFetch("/api/functions/get-place-name")
     const finalresult = await result.json()
       console.log("got the response  as folllows \n", finalresult['data'])
     if (finalresult['ok']) {
@@ -190,7 +195,7 @@ const [discountid, setdiscountid] = useState(null)
   }
   const gettingvehiclename = async ()=>{
     console.log("passing :",vehicleid)
-    const res = await fetch("/api/functions/getvehiclesnamebyid",
+    const res = await customerFetch("/api/functions/getvehiclesnamebyid",
       {
         headers : {
           'Content-Type' : 'application/json'
@@ -226,7 +231,7 @@ const getvehicleid = (name: string) => {
   }
 };
 const getdriversname = async () => {
-  const result = await fetch("/api/functions/getdriversdetailforbookingmodule")
+  const result = await customerFetch("/api/functions/getdriversdetailforbookingmodule")
   const finalresponse = await result.json()
   if (finalresponse.ok) {
     setdriverdetails(finalresponse['driversnameandid']) 
@@ -254,7 +259,7 @@ useEffect(() => {
     async function fetchVehicles() {
       setLoadingVehicles(true);
       try {
-        const res = await fetch("/api/functions/get-vehicles");
+        const res = await customerFetch("/api/functions/get-vehicles");
         const json = await res.json();
         if (json.ok) {
           setVehicles(json.vehicles || []);
@@ -275,7 +280,7 @@ useEffect(() => {
   }, []);
 
   const phonenumbercodegenerator = async (customerid) => {
-    const result = await fetch("/api/functions/phonenumbercodegenerator", {
+    const result = await customerFetch("/api/functions/phonenumbercodegenerator", {
       headers : {
         'Content-type' : 'application/json'
 
@@ -298,7 +303,7 @@ useEffect(() => {
   }
   
   const phonenumberverificationwithcode = async (customerid, code) => {
-    const result = await fetch("/api/functions/phone-number-verification", {
+    const result = await customerFetch("/api/functions/phone-number-verification", {
       headers : {
         'Content-Type' : 'application/json'
       } ,
@@ -398,7 +403,7 @@ useEffect(() => {
   }
   const verifythephonenumber= async (customerid)=>{
     console.log("seeing phone number of user.")
-    const result = await fetch("/api/functions/checkphonenumberofcustomer", {
+    const result = await customerFetch("/api/functions/checkphonenumberofcustomer", {
       headers : {
         'Content-Type' : 'application/json'
       },
@@ -418,7 +423,7 @@ useEffect(() => {
   } 
   const enteringnumber= async (customerid,phonenumber)=>{
     console.log("sending entering the phone number")
-    const result = await fetch("/api/functions/addphonenumber", {
+    const result = await customerFetch("/api/functions/addphonenumber", {
       headers : {
         'Content-Type' : 'application/json'
       },
@@ -492,7 +497,7 @@ useEffect(() => {
   const submitBooking = async (payload) => {
     try {
       console.log("Before submiting is credit used value : ", iscreditused)
-      const res = await fetch("/api/functions/create-booking", {
+      const res = await customerFetch("/api/functions/create-booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -524,15 +529,18 @@ useEffect(() => {
   };  
   const assignDiscountId = async (discountid) => {
       setdiscountid(discountid)
-    
+      toast.success("Discount applied 🎉")
   }
       const applyDiscountOnFare = async (discountpercent, discountid) => {
         const  finaldiscountpercent = discountpercent/100    
-        
-        setrate(fare*finaldiscountpercent)
+        const finalpricetodeduct = fare*finaldiscountpercent
+console.log("final price rate!")
+        console.log(fare-finalpricetodeduct)
+        setrate(fare-finalpricetodeduct)
         setdiscountused(true)
         setrateofdiscount(finaldiscountpercent)
         assignDiscountId(discountid)
+        
       }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -565,7 +573,8 @@ useEffect(() => {
          totalCredits,
          isdiscountused,
          discountid,
-         discountpercent
+         discountpercent,
+         actualFare
       };
 
 
@@ -576,36 +585,12 @@ useEffect(() => {
         console.log(`phone number verification : ${phonenumberverification}`)
         if (!phonenumberverification) {
           openPhoneVerification(payload.customer_id, payload)
+          return;
         }
-        //return
       }
       console.log("Before submiting is credit used value : ", iscreditused
       )
       await submitBooking(payload);
-      //return;
-      const res = await fetch("/api/functions/create-booking", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      const result = await res.json();
-      if (!res.ok) {
-        setStatus(result?.message || "❌ Submission failed");
-        setLoading(false);
-        return;
-      }
-
-      setStatus("✅ " + (result.message || "Booking submitted successfully!"));
-      localStorage.setItem("lastBooking", JSON.stringify(result.booking));
-
-      setTimeout(() => {
-        if (result.booking?.booking_code) {
-          window.location.href = `/thank-you?code=${result.booking.booking_code}`;
-        } else {
-          window.location.href = "/thank-you";
-        }
-      }, 1200);
     } catch (err) {
       console.error(err);
       setStatus("❌ Something went wrong!");
@@ -855,17 +840,7 @@ setiscreditused(true)
           placeholder="Address"
           className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
         />
-        <select
-          name="driver_id"
-          value={formData.driver_id}
-          onChange={handleChange}
-          className="glass-input w-full p-3 bg-[#111] border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-red-500 outline-none"
-        >
-          <option value="">Select Driver</option>
-          {driverdetails.map((driver) => (
-            <option key={driver.id} value={driver.id}>{driver.name}</option>
-          ))}
-        </select>
+     
     <button  
     type="button"
     onClick={()=>{

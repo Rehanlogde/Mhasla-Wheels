@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 // import { useEffect, useState } from "react";
 // import { Button } from "@/components/ui/button";
 // import { supabase } from "@/supabaseClient";
@@ -228,7 +229,7 @@ export default function AdminSettings() {
   const fetchSettings = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/get-settings`, {
+      const res = await adminFetch(`${API_BASE}/get-settings`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("ADMIN_TOKEN")}`,
         },
@@ -261,7 +262,7 @@ export default function AdminSettings() {
     setMessage("⏳ Updating settings...");
 
     try {
-      const res = await fetch(`${API_BASE}/update-settings`, {
+      const res = await adminFetch(`${API_BASE}/update-settings`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

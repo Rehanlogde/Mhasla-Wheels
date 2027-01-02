@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +13,7 @@ export default function Mailform() {
     setLoading(true);
     setResult(null);
     try {
-      const res = await fetch("/api/functions/mailtosomeonebyadmin", {
+      const res = await adminFetch("/api/functions/mailtosomeonebyadmin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ recipient, message }),

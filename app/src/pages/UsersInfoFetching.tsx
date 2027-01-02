@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 import { getOverlappingDaysInIntervals } from "date-fns";
 import { useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -11,7 +12,7 @@ getuserinformation()
     }, [])
 
     async function getuserinformation() {
-        const result = await fetch("/api/functions/getusers")
+        const result = await adminFetch("/api/functions/getusers")
 
         const finalresponse = await result.json()
     if (finalresponse.ok) {

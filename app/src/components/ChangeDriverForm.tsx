@@ -1,3 +1,4 @@
+import { useAdminAwareFetch } from "@/lib/adminFetch";
 import React, { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -10,13 +11,14 @@ interface ChangeDriverFormProps {
 }
 
 export default function ChangeDriverForm({ booking, driverOptions, onClose, onDriverChanged }: ChangeDriverFormProps) {
+  const request = useAdminAwareFetch();
   const [drivers, setDrivers] = useState<{ id: string; name: string }[]>([]);
   const [selectedDriver, setSelectedDriver] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (driverOptions !== undefined) return;
-    fetch("/api/functions/getdriversdetailforbookingmodule")
+    request("/api/functions/getdriversdetailforbookingmodule")
       .then((res) => res.json())
       .then((data) => {
         if (data.ok){
@@ -32,7 +34,7 @@ export default function ChangeDriverForm({ booking, driverOptions, onClose, onDr
     if (!selectedDriver) return toast.error("Please select a driver");
     setLoading(true);
     try {
-      const res = await fetch("/api/functions/change-driver-for-booking", {
+      const res = await request("/api/functions/change-driver-for-booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

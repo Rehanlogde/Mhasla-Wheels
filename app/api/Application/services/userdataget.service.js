@@ -25,13 +25,13 @@ userdashboarddata.useremail = useremailquery.rows[0]['email']
     console.log(totaltripscalculations.rowCount)
     if (totaltripscalculations.rowCount > 0) {
         console.log("total trips", totaltripscalculations.rows)
-        userdashboarddata.completedtrips = totaltripscalculations.rows[0]['completedbookings']
+      //  userdashboarddata.completedtrips = totaltripscalculations.rows[0]['completedbookings']
         
     }
     var upcomingtripscalculations = await pool.query("SELECT COUNT(*) as upcomingbookings FROM bookings where customer_id = $1 and status = 'Confirmed'  ", [userid])       
     if (upcomingtripscalculations.rowCount > 0) {
         console.log(upcomingtripscalculations.rows[0]['upcomingbookings'])
-            userdashboarddata.upcomingtrips =  upcomingtripscalculations.rows[0]['upcomingbookings']
+         //   userdashboarddata.upcomingtrips =  upcomingtripscalculations.rows[0]['upcomingbookings']
     }
     var namequery = await pool.query("SELECT name FROM customers where id = $1", [userid])
 

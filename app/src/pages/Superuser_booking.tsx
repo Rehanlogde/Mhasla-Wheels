@@ -1,3 +1,4 @@
+import { superuserFetch } from "@/lib/adminFetch";
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
@@ -31,15 +32,22 @@ const [message, setMessage] = useState<string | null>(null);
         applyFilters()
     }, [bookingsdata, search, statusFilter])
     const getsuperuserdata = async()=>{
-        console.log("running query")
-        const result = await fetch("/api/functions/getsuperuserdata")
+        console.log("running query 2")
+        var superusertoken = localStorage.getItem("Superuser_token")
+        const result = await superuserFetch("/api/functions/getsuperuserdata", {
+            method : 'GET',
+            headers : 
+            {
+                'Authorization' : superusertoken
+            }
+        })
         const finalresult = await result.json()
         if (finalresult.ok) {
             console.log("got the data")
             setsuperuserdata(finalresult.data)
         }
         else{
-
+                console.log("error occurredddd")
             toast.error(finalresult.message)
         }
     }
@@ -47,11 +55,11 @@ const [message, setMessage] = useState<string | null>(null);
     // AdminBookings confirm/reject/status logic
     const confirmBooking = async (booking_code: string) => {
         try {
-            const res = await fetch("/api/functions/update-booking", {
+            const res = await superuserFetch("/api/functions/update-booking", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    Authorization: `Bearer ${localStorage.getItem("ADMIN_TOKEN")}`,
+                    Authorization: `Bearer ${localStorage.getItem("Superuser_token")}`,
                 },
                 body: JSON.stringify({ booking_code, status: "confirmed" }),
             });
@@ -67,11 +75,11 @@ const [message, setMessage] = useState<string | null>(null);
     const rejectBooking = async (booking_code: string) => {
         const reason = prompt("Enter rejection reason (optional):") || "";
         try {
-            const res = await fetch("/api/functions/update-booking", {
+            const res = await superuserFetch("/api/functions/update-booking", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    Authorization: `Bearer ${localStorage.getItem("ADMIN_TOKEN")}`,
+                    Authorization: `Bearer ${localStorage.getItem("Superuser_token")}`,
                 },
                 body: JSON.stringify({ booking_code, status: "rejected", reason }),
             });
@@ -86,7 +94,7 @@ const [message, setMessage] = useState<string | null>(null);
 
     const updatestatusofbooking = async (bookingid, pickup, destination, vehiclename, emailid, driverid, fare)=>{
         setLoading(true)
-        const response = await fetch("/api/functions/updatebookingstatus",{headers :{
+        const response = await superuserFetch("/api/functions/updatebookingstatus",{headers :{
             'Content-Type' : 'application/json'
         },
         method : "POST",
@@ -113,7 +121,7 @@ const [message, setMessage] = useState<string | null>(null);
     }
     const getbookingdetails = async () => {
         console.log("getting the booking details")
-        const result = await fetch("/api/functions/superuser_booking_details")
+        const result = await superuserFetch("/api/functions/superuser_booking_details")
         const finalresponse = await result.json()
         if (finalresponse.ok) {
             console.log("got the result !")
@@ -300,7 +308,7 @@ const [message, setMessage] = useState<string | null>(null);
                                         >
                                             View
                                         </Button>
-                                        {superuserdata['adminaccess'] && b.status == "pending" && (
+                                        {superuserdata['can_change_booking_update']  && (
                                             <div>
                                                 <Button
                                                     size="sm"

@@ -25,6 +25,7 @@ interface ProfitInputsModalProps {
   route: string;
   fare: number;
   self: boolean;
+  isdiscountused : boolean;
   iscreditsused?: boolean | null;
   onSubmit?: (inputs: ProfitInputs) => void;
 }
@@ -34,11 +35,12 @@ export default function ProfitInputsModal({
   fare,
   self,
   iscreditsused,
+  isdiscountused,
   onSubmit,
 }: ProfitInputsModalProps) {
   const fieldClass = "glass-input w-full px-3";
   const iscreditused = iscreditsused === true;
-
+  const is_discount_used = isdiscountused === true;
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -95,6 +97,11 @@ export default function ProfitInputsModal({
             <label className="grid gap-1.5">
               Credits used
               <input className={fieldClass} value={iscreditused ? "Yes" : "No"} readOnly />
+            </label>
+            
+            <label className="grid gap-1.5">
+              Discount used
+              <input className={fieldClass} value={isdiscountused ? "Yes" : "No"} readOnly />
             </label>
           </div>
 

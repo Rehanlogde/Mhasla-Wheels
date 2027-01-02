@@ -6,7 +6,7 @@ export default async function Superuser_bookings(req,res) {
     const dbquery = "SELECT * FROM bookings"
       
     const result = await pool.query(dbquery)
-        console.log("query executed !", result)
+        //console.log("query executed !", result)
     if (dbquery.length >0) {    
         return  res.json({
             ok : true,
@@ -18,8 +18,13 @@ export default async function Superuser_bookings(req,res) {
             ok : false,
             message : 'no bookings found !'
         });
-    }}
+
+
+    }
+    
+}
     catch (e) {
+        console.log(e)
         return  res.json({
             ok : false,
             message : "server side issue"

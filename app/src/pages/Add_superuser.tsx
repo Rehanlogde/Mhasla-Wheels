@@ -1,3 +1,4 @@
+import { adminFetch } from "@/lib/adminFetch";
 
 import {Button} from "@/components/ui/button"; 
 
@@ -13,16 +14,14 @@ import { toast } from "sonner";
     const [password, changepassword] = useState("")
     const [creatinguser, changecreateuser] =  useState(false)
 const [superusersdata, setsuperuserdata] = useState([])
-const [allowadminaccess, setallowadmin] = useState(false)
-
+const [savingPermission, setSavingPermission] = useState(false)
 const [reload, setreload] = useState(0)
 useEffect(()=>{
   getsuperuserdata()
-determineAdminAccess()
 }, [reload])
 
 const deletesuperuser = async(email : string) =>{
-  const result = await fetch("/api/functions/deletesuperuser", {
+  const result = await adminFetch("/api/functions/deletesuperuser", {
     headers : {
       'Content-type' : 'application/json'
     },
@@ -42,9 +41,9 @@ const deletesuperuser = async(email : string) =>{
   }
 }
     const getsuperuserdata = async () => {
-      const result = await fetch("/api/functions/getsuperuserdataforadmin", {
+      const result = await adminFetch("/api/functions/get-super-user-data", {
         headers : {
-          'Content-type' : 'application/json'
+          Authorization: `Bearer ${localStorage.getItem("ADMIN_TOKEN") ?? ""}`
         },
         method : 'GET',
         
@@ -52,7 +51,7 @@ const deletesuperuser = async(email : string) =>{
       const finalresult =  await result.json()
 
       if (finalresult.ok ) {
-        setsuperuserdata(finalresult.data)
+        setsuperuserdata(Array.isArray(finalresult.actualData) ? finalresult.actualData : [])
         
       }
       else{
@@ -63,7 +62,7 @@ const deletesuperuser = async(email : string) =>{
 
     const adddriver = async ()=>{
         console.log("addding....")
-        const res = await fetch("/api/functions/create-superuser",{
+        const res = await adminFetch("/api/functions/create-superuser",{
             headers : {
                 "Content-Type" : 'application/json'
 
@@ -94,49 +93,31 @@ const deletesuperuser = async(email : string) =>{
   
         }
     }
-
-    const determineAdminAccess = async()=>{
-        const result = await fetch("/api/functions/getsuperuserdataforadmin", {
-        headers : {
-          'Content-type' : 'application/json'
-        },
-        method : 'get',
-        
-      })
-      const finalresult =  await result.json()
-
-      if (finalresult.ok ) {
-          var onerow = finalresult.data[0]
-          console.log("this is the one row data : ", onerow)
-          setallowadmin(onerow['adminaccess'])
-        }
-      else{
-        toast.error(finalresult.message)
-      }
     
+    async function savePermission(userId: string, permission: string, allowed: boolean) {
+      setSavingPermission(true);
+      try {
+        const response = await adminFetch("/api/functions/superuser-permissions", {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("ADMIN_TOKEN") ?? ""}`,
+          },
+          body: JSON.stringify({ userId, permission, allowed }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.message || "Could not update permission.");
+
+        setsuperuserdata((users) => users.map((user) =>
+          user.id === userId ? { ...user, [permission]: allowed } : user
+        ));
+        toast.success("Permission updated.");
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : "Could not update permission.");
+      } finally {
+        setSavingPermission(false);
+      }
     }
-    const giveAdminAcess = async () => {
-      
-const result = await fetch("/api/functions/makesuperuseradminaccess", {
-
-  headers : {
-    'Content-type' : 'application/json'
-  },
-  body : JSON.stringify({
-    toallow  : allowadminaccess
-  }),
-  method : "post"
-}) 
-  const finalresult = await result.json()
-
-  if (finalresult.ok) {
-    toast.success(finalresult.message)
-    setreload(reload+1)
-  }
-  else{
-    toast.error(finalresult.message)
-  }
-}
 
 
     const resetinputs = ()=>{
@@ -149,55 +130,8 @@ changeemail("")
     changecreateuser(false)
     }
  return (
-  <div className="glass-content glass-panel p-5 sm:p-8">
-  <div className="w-full max-w-4xl mb-6">
-    <button onClick={()=>giveAdminAcess()}>{
-      (allowadminaccess) ? "Remove permission": "Grant permission"
- }
- </button>
-  <h2 className="break-words text-xl font-bold text-white mb-3">Existing Superusers</h2>
-
-  <div className="glass-panel glass-table-scroll overflow-x-auto bg-[#111] border border-gray-800 rounded-xl">
-    <table className="w-full text-sm text-left">
-      <thead className="bg-[#1A1A1A] text-gray-300">
-        <tr>
-          <th className="p-3 border-b border-gray-700">Name</th>
-          <th className="p-3 border-b border-gray-700">Email</th>
-          <th className="p-3 border-b border-gray-700">Contact</th>
-          <th className="p-3 border-b border-gray-700">Location</th>
-          <th className="p-3 border-b border-gray-700">Action</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        {superusersdata.map((user: any, index) => (
-          <tr key={index} className="border-b border-gray-800 hover:bg-[#1E1E1E]">
-            <td className="p-3 text-white">{user.name}</td>
-            <td className="p-3 text-gray-300">{user.email}</td>
-            <td className="p-3 text-gray-300">{user.contact_number}</td>
-            <td className="p-3 text-gray-300">{user.location}</td>
-
-            <td className="p-3">
-              <button
-                className="text-red-500 hover:text-red-700"
-                onClick={() => {
-                  const confirmDelete = window.confirm("Are you sure to delete?");
-                  if (confirmDelete) {
-                    deletesuperuser(user.email);
-                  }
-                  
-                }}
-              >
-                🗑️
-              </button>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-</div>
-    <div className="glass-page flex items-center justify-center min-h-screen bg-gradient-to-br from-black via-[#111] to-[#1A1A1A] px-4">
+  <div className="glass-content glass-panel space-y-8 p-5 sm:p-8">
+    <div className="flex justify-center">
     
       <form
         className="glass-panel bg-card text-card-foreground shadow-card border border-border rounded-2xl p-5 sm:p-8 w-full max-w-sm"
@@ -295,6 +229,70 @@ Superuser's name
         </Button>
       </form>
     </div>
+  <div className="mx-auto w-full max-w-4xl">
+
+  <h2 className="break-words text-xl font-bold text-white mb-3">Existing Superusers</h2>
+
+  <div className="glass-panel glass-table-scroll overflow-x-auto bg-[#111] border border-gray-800 rounded-xl">
+    <table className="w-full text-sm text-left">
+      <thead className="bg-[#1A1A1A] text-gray-300">
+        <tr>
+          <th className="p-3 border-b border-gray-700">Name</th>
+          <th className="p-3 border-b border-gray-700">Email</th>
+          <th className="p-3 border-b border-gray-700">Contact</th>
+          <th className="p-3 border-b border-gray-700">Location</th>
+          {superuserPermissionColumns.map(({ key, label }) => (
+            <th key={key} scope="col" className="p-3 border-b border-gray-700">{label}</th>
+          ))}
+          <th className="p-3 border-b border-gray-700">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {superusersdata.map((user: any, index) => (
+          <tr key={user.id ?? index} className="border-b border-gray-800 hover:bg-[#1E1E1E]">
+            <td className="p-3 text-white">{user.name}</td>
+            <td className="p-3 text-gray-300">{user.email}</td>
+            <td className="p-3 text-gray-300">{user.contact_number}</td>
+            <td className="p-3 text-gray-300">{user.location}</td>
+            {superuserPermissionColumns.map(({ key, label }) => (
+              <td key={key} className="p-3">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-red-500"
+                  aria-label={`${label} for ${user.name || user.email}`}
+                  checked={user[key] === true}
+                  disabled={savingPermission}
+                  onChange={(event) => void savePermission(user.id, key, event.target.checked)}
+                />
+              </td>
+            ))}
+
+            <td className="p-3">
+              <button
+                className="text-red-500 hover:text-red-700"
+                onClick={() => {
+                  const confirmDelete = window.confirm("Are you sure to delete?");
+                  if (confirmDelete) {
+                    deletesuperuser(user.email);
+                  }
+                  
+                }}
+              >
+                🗑️
+              </button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
     </div>
     )
 }
+const superuserPermissionColumns = [
+  { key: "adminaccess", label: "Admin Access" },
+  { key: "can_change_booking_update", label: "Update Bookings" },
+  { key: "can_create_new_bookings", label: "Create Bookings" },
+];

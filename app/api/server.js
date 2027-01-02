@@ -1,4 +1,7 @@
 import "dotenv/config";
+import authenticate from "./middlewares/authenticate.js";
+import requireAccountMatch from "./middlewares/require-account-match.js";
+import verifyAdmin from "./middlewares/verify-admin.js";
 import express from "express";
 import cors from "cors";
 import multer from "multer";
@@ -57,7 +60,7 @@ import * as Changedriver from "./functions/Change-driver.js";
 import * as Mailtosomeone from "./functions/mailtosomeonebyadmin.js";
 import * as CouponCodeverification from "./functions/Coupon_code_verification.js";
 import * as InfogettingforloyaltyProgram from "./functions/get-info-for-loyalty-program.js";
-import * as Getsuperuserdata from "./functions/get-super-user-data.js";
+import  "./functions/get-super-user-data.js";
 import * as editfleet from "./functions/editFleetVehicle.js"
 import * as getUserData from "./functions/getUsers.js";
 import  * as Deletesuperuser from "./functions/deletesuperuser.js";
@@ -85,6 +88,15 @@ import getDiscounts from "./functions/get_available_discounts.js";
 import enrollInDiscount from "./functions/enroll_discount.js";
 import createDiscount from "./functions/create_discounts.js";
 import getDiscountsCustomer from "./functions/get-discounts-for-user.js";
+import cron from 'node-cron'
+import checkPendingBookings from "./functions/check_pending_bookings_and_mail.js";
+import getExpiredDiscounts from "./functions/check_expired_discounts.js";
+import getDiscountsForAdmins from "./functions/get_discounts_admin_side.js";
+import getUserAccountDiscoutns from "./functions/get_user_account_discounts.js";
+import getUserAccountDiscounts from "./functions/get_user_account_discounts.js";
+import getSuperuserPermissions, { updateSuperuserPermission } from "./functions/get_permissions_superuser.js";
+import Getsuperuserdata from "./functions/get-super-user-data.js";
+import getProfits from "./functions/get_profits.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -155,74 +167,79 @@ const bookingLimiter = rateLimit({
 app.all("/api/functions/admin-login", wrap(adminLogin));
 app.all("/api/functions/customer-login", wrap(customerLogin));
 app.all("/api/functions/customer-register", wrap(customerRegister));
-app.post("/api/functions/create-booking", bookingLimiter, wrap(createBooking));
-app.all("/api/functions/create-booking", wrap(createBooking)); // Allow GET for OPTIONS/CORS
+app.post("/api/functions/create-booking", authenticate, wrap(createBooking));
+app.all("/api/functions/create-booking", authenticate, wrap(createBooking)); // Allow GET for OPTIONS/CORS
 app.all("/api/functions/create-feedback", wrap(createFeedback));
 app.all("/api/functions/create-vehicle", wrap(createVehicle));
 app.all("/api/functions/get-booking", wrap(getBooking));
-app.all("/api/functions/get-bookings", wrap(getBookings));
-app.all("/api/functions/get-customer-bookings", wrap(getCustomerBookings));
+app.all("/api/functions/get-bookings", authenticate, wrap(getBookings));
+app.all("/api/functions/get-customer-bookings", authenticate, wrap(getCustomerBookings));
 app.all("/api/functions/get-feedbacks", wrap(getFeedbacks));
 app.all("/api/functions/get-metadata", wrap(getMetadata));
 app.all("/api/functions/get-settings", wrap(getSettings));
 app.all("/api/functions/get-vehicles", wrap(getVehicles));
 app.all("/api/functions/metadata-crud", wrap(metadataCrud));
-app.all("/api/functions/update-booking", wrap(updateBooking));
-app.all("/api/functions/update-profile", wrap(updateProfile));
-app.all("/api/functions/update-settings", wrap(updateSettings));
+app.all("/api/functions/update-booking", authenticate, wrap(updateBooking));
+app.all("/api/functions/update-profile", authenticate, wrap(updateProfile));
+app.all("/api/functions/update-settings", authenticate, wrap(updateSettings));
 app.all("/api/functions/update-vehicle", wrap(updateVehicle));
 app.all("/api/functions/validate-coupon", wrap(validateCoupon));
-app.all("/api/functions/create-driver", wrap(drivercreation))
-app.all("/api/functions/create-superuser", wrap(superusercreation))
+app.all("/api/functions/create-driver", authenticate, wrap(drivercreation))
+app.all("/api/functions/create-superuser", authenticate, wrap(superusercreation))
 app.all("/api/functions/driver-login", wrap(driverlogin))
-app.all("/api/functions/getvehiclesnamebyid", wrap(vehiclenamegetting))
+app.all("/api/functions/getvehiclesnamebyid", authenticate, wrap(vehiclenamegetting))
 app.all("/api/functions/savingtheonetapsignupdata", wrap(Savingonetap))
-app.all("/api/functions/showdrivers", wrap(drivers_showing))
-app.all("/api/functions/driverdeletion", wrap(driverdeletion))
-app.all("/api/functions/updatebookingstatus", wrap(updatebookingstatus))
+app.all("/api/functions/showdrivers", authenticate, wrap(drivers_showing))
+app.all("/api/functions/driverdeletion", authenticate, wrap(driverdeletion))
+app.all("/api/functions/updatebookingstatus", authenticate, wrap(updatebookingstatus))
 app.all("/api/functions/superuser-login", wrap(Superuserlogin))
-app.all("/api/functions/superuser_booking_details", wrap(Superuser_bookings))
+app.all("/api/functions/superuser_booking_details", authenticate, wrap(Superuser_bookings))
 app.all("/api/functions/emailcodesending", wrap(Emailverificationcodesending))
 app.all("/api/functions/emailverification", wrap(Email_verification_code_verifying))
-app.all("/api/functions/checkphonenumberofcustomer", wrap(verificationofuserregardingphonenumber))
-app.all("/api/functions/addphonenumber", wrap(Addingphonenumber))
-app.all("/api/functions/phonenumbercodegenerator", wrap(Phonenumbercodegenerator))
-app.all("/api/functions/phone-number-verification", wrap(Phonenumberverification))
-app.all("/api/functions/getdriversdetailforbookingmodule", wrap(Gettingdriverdetails))
-app.all("/api/functions/fare-calculation", wrap(Farecalculation))
-app.all("/api/functions/get-place-name", wrap(Getplacenames))
-app.all("/api/functions/change-driver-for-booking", wrap(Changedriver))
-app.all("/api/functions/mailtosomeonebyadmin", wrap(Mailtosomeone))
+app.all("/api/functions/checkphonenumberofcustomer", authenticate, wrap(verificationofuserregardingphonenumber))
+app.all("/api/functions/addphonenumber", authenticate, wrap(Addingphonenumber))
+app.all("/api/functions/phonenumbercodegenerator", authenticate, wrap(Phonenumbercodegenerator))
+app.all("/api/functions/phone-number-verification", authenticate, wrap(Phonenumberverification))
+app.all("/api/functions/getdriversdetailforbookingmodule", authenticate, wrap(Gettingdriverdetails))
+app.all("/api/functions/fare-calculation", authenticate, wrap(Farecalculation))
+app.all("/api/functions/get-place-name", authenticate, wrap(Getplacenames))
+app.all("/api/functions/change-driver-for-booking", authenticate, wrap(Changedriver))
+app.all("/api/functions/mailtosomeonebyadmin", authenticate, wrap(Mailtosomeone))
 app.all("/api/functions/couponcodeverification", wrap(CouponCodeverification))
 app.all("/api/functions/get-coupon-code-data", wrap(InfogettingforloyaltyProgram))
-app.all("/api/functions/getsuperuserdata", wrap(Getsuperuserdata))
-app.all("/api/functions/editFleetVehicle", wrap(editfleet) )
-app.all("/api/functions/deleteFleetVehicle", wrap(deleteVehicle) )
-app.all("/api/functions/getusers", wrap(getUserData) )
+app.all("/api/functions/getsuperuserdata", authenticate, Getsuperuserdata)
+app.all("/api/functions/editFleetVehicle", authenticate, wrap(editfleet) )
+app.all("/api/functions/deleteFleetVehicle", authenticate, wrap(deleteVehicle) )
+app.all("/api/functions/getusers", authenticate, wrap(getUserData) )
 app.all("/api/functions/makesuperuseradminaccess", wrap(allowAdminAcess))
 app.all('/api/functions/checkuseremail', Useremailtocheck)
 app.all("/api/functions/vehiclelogin", vehiclelogin)
-app.get("/api/functions/get-vehicle-booking-data", getvehicleBookingData)
-app.get("/api/functions/get-bookings-without-net-profit-calc", getVehicleBookingDataWithoutNetProfit)
-app.all("/api/functions/getusercredits", wrap(getCredits))
-app.get("/api/functions/get-fares-admin", GetFares)
-app.post("/api/functions/insert-new-fare", CreateFare)
-app.put("/api/functions/update-fare", UpdateFare)
-app.delete("/api/functions/delete-fare", DeleteFares)
-app.post("/api/functions/netprofitcalculation", profitCalculation)
-app.get("/api/functions/getmathcingcustomers", getMatchingCustomers)
-app.put("/api/functions/updatemetadata", addmetadata)
+app.get("/api/functions/get-vehicle-booking-data", authenticate, getvehicleBookingData)
+app.get("/api/functions/get-bookings-without-net-profit-calc", authenticate, getVehicleBookingDataWithoutNetProfit)
+app.all("/api/functions/getusercredits", authenticate, wrap(getCredits))
+app.get("/api/functions/get-fares-admin", authenticate, GetFares)
+app.post("/api/functions/insert-new-fare", authenticate, CreateFare)
+app.put("/api/functions/update-fare", authenticate, UpdateFare)
+app.delete("/api/functions/delete-fare", authenticate, DeleteFares)
+app.post("/api/functions/netprofitcalculation", authenticate, profitCalculation)
+app.get("/api/functions/getmathcingcustomers", authenticate, getMatchingCustomers)
+app.put("/api/functions/updatemetadata", authenticate, addmetadata)
 app.get("/api/functions/getmetadata/:name", Getmetadata)
 app.get("/api/functions/getsuperuserdataforadmin", wrap(Superuserdata))
-app.all("/api/functions/deletesuperuser", wrap(Deletesuperuser))
-app.get("/api/functions/get-discounts", getDiscounts)
-app.post("/api/functions/enroll-in-discount", enrollInDiscount)
-app.post("/api/functions/create-discount", createDiscount)
-app.get("/api/functions/getuserdiscounts", getDiscountsCustomer)
-app.get("/api/functions/get-discounts-customer", getDiscountsCustomer)
+app.all("/api/functions/deletesuperuser", authenticate, wrap(Deletesuperuser))
+app.get("/api/functions/get-discounts", authenticate, getDiscounts)
+app.post("/api/functions/enroll-in-discount", authenticate, enrollInDiscount)
+app.post("/api/functions/create-discount", authenticate, createDiscount)
+app.get("/api/functions/getuserdiscounts", authenticate, getDiscountsCustomer)
+app.get("/api/functions/get-discounts-customer", authenticate, getDiscountsCustomer)
+app.get("/api/functions/get-discounts-for-admin", authenticate, getDiscountsForAdmins)
+app.get("/api/functions/get-user-account-discounts", authenticate, getUserAccountDiscounts)
+app.get(["/api/functions/get-super-user-data", "/api/function/get-super-user-data"], authenticate, getSuperuserPermissions)
+app.patch("/api/functions/superuser-permissions", authenticate, updateSuperuserPermission)
+app.get("/api/functions/get-profits", authenticate, getProfits)
 // File upload endpoint with multer (Express-style, not wrapped)
 const upload = multer({ storage: multer.memoryStorage() });
-app.post("/api/functions/add-vehicles", upload.single("imagedata"), addvehicles.default);
+app.post("/api/functions/add-vehicles", authenticate, upload.single("imagedata"), addvehicles.default);
 app.post("/api/functions/upload-vehicle-image", upload.single("file"), uploadVehicleImage.handler);
 
 // Image serving endpoint (Express-style, not wrapped)
@@ -252,5 +269,23 @@ app.get("/app/api/getuserdashboarddetails", dashboardDataGet)
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
+
   console.log(`✅ API running on http://localhost:${PORT}`);
+
+  cron.schedule('*/15 * * * *', async () => {
+    try {
+      await checkPendingBookings()
+    } catch (error) {
+      console.log(`Exception ${error}`)
+    }
+  })
+    cron.schedule("*/1 * * * *", async () => {
+
+    try {
+      await getExpiredDiscounts()
+ } catch (error) {
+      console.log(`Exception ${error}`)
+    }
+  })
+  
 });

@@ -4,8 +4,6 @@ export default class UserDashboardData {
             this.useremail = ""
             this.name = ""
             this.mwcredits=  0
-            this.upcomingtrips = 0
-            this.completedtrips = 0
     }
 
     

@@ -13,6 +13,9 @@ export async function handler(event) {
 
     // 🔒 Admin token validation
     const token = event.headers.authorization?.replace("Bearer ", "");
+    if (!token?.trim()) {
+      return { statusCode: 401, body: JSON.stringify({ ok: false, message: "Not authorized" }) };
+    }
     if (token !== process.env.ADMIN_TOKEN) {
       return {
         statusCode: 401,

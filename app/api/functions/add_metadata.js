@@ -2,6 +2,8 @@ import { pool } from "../db.js";
 
 export default async function addmetadata(req,res)  {
     try{
+
+    
     const {whattoupdate, data} = req.body;
 console.log(whattoupdate, data)
 console.log("query sending")    
